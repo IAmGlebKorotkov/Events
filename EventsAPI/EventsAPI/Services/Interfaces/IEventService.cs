@@ -1,0 +1,13 @@
+using EventsAPI.DTOs.Events;
+
+namespace EventsAPI.Services.Interfaces
+{
+    public interface IEventService
+    {
+        Task<EventDto> CreateEventAsync(CreateEventDto createEventDto, string managerEmail);
+        Task<List<EventDto>> GetCompanyEventsAsync(string managerEmail);
+        Task<EventDto> GetEventAsync(Guid eventId, string userEmail);
+        Task UpdateEventAsync(Guid eventId, UpdateEventDto updateEventDto, string managerEmail);
+        Task DeleteEventAsync(Guid eventId, string managerEmail);
+    }
+}
