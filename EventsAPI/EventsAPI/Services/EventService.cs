@@ -248,15 +248,21 @@ namespace EventsAPI.Services
             await _context.SaveChangesAsync();
         }
         
-        public async Task<List<EventDetailDto>> GetAllEventsWithParticipantsForDeaneryAsync()
+        public async Task<PaginatedEventsResponse> GetAllEventsWithParticipantsForDeaneryAsync(int pageNumber = 1, int pageSize = 10)
         {
-
-            var events = await _context.Events
+            var query = _context.Events
                 .Include(e => e.Company)
                 .Include(e => e.Manager)
                 .Include(e => e.Registrations)
                 .ThenInclude(r => r.Student)
                 .OrderByDescending(e => e.DateTime)
+                .AsQueryable();
+
+            var totalCount = await query.CountAsync();
+
+            var events = await query
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
                 .Select(e => new EventDetailDto
                 {
                     Id = e.Id,
@@ -282,7 +288,13 @@ namespace EventsAPI.Services
                 })
                 .ToListAsync();
 
-            return events;
+            return new PaginatedEventsResponse
+            {
+                Events = events,
+                TotalCount = totalCount,
+                PageNumber = pageNumber,
+                PageSize = pageSize
+            };
         }
     }
 }

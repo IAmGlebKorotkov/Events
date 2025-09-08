@@ -9,6 +9,6 @@ namespace EventsAPI.Services.Interfaces
         Task<EventDto> GetEventAsync(Guid eventId, string userEmail);
         Task UpdateEventAsync(Guid eventId, UpdateEventDto updateEventDto, string managerEmail);
         Task DeleteEventAsync(Guid eventId, string managerEmail);
-        Task<List<EventDetailDto>> GetAllEventsWithParticipantsForDeaneryAsync();
+        Task<PaginatedEventsResponse> GetAllEventsWithParticipantsForDeaneryAsync(int pageNumber, int pageSize);
     }
 }

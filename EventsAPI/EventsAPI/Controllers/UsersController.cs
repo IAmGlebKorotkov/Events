@@ -49,7 +49,10 @@ namespace EventsAPI.Controllers
         }
         
         [HttpGet("events/all-with-participants")]
-        public async Task<IActionResult> GetAllEventsWithParticipants()
+        [Authorize] // Добавляет замочек в Swagger
+        public async Task<IActionResult> GetAllEventsWithParticipants(
+            [FromQuery] int pageNumber = 1, 
+            [FromQuery] int pageSize = 10)
         {
             try
             {
@@ -64,8 +67,8 @@ namespace EventsAPI.Controllers
                     return Forbid();
                 }
 
-                var events = await _eventService.GetAllEventsWithParticipantsForDeaneryAsync();
-                return Ok(events);
+                var result = await _eventService.GetAllEventsWithParticipantsForDeaneryAsync(pageNumber, pageSize);
+                return Ok(result);
             }
             catch (Exception ex)
             {
