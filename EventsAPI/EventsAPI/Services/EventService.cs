@@ -74,16 +74,11 @@ namespace EventsAPI.Services
             };
         }
 
-        public async Task<List<EventDto>> GetCompanyEventsAsync(string managerEmail)
+        public async Task<List<EventDetailDto>> GetCompanyEventsAsync(string managerEmail)
         {
-            if (!await _roleService.IsUserApproved(managerEmail))
-            {
-                throw new UnauthorizedAccessException("Пользоваться можно только подтврежденным пользователям");
-            }
-            
             if (!await _roleService.IsUserManager(managerEmail))
             {
-                throw new UnauthorizedAccessException("Только менеджеры могут просматривать события");
+                throw new UnauthorizedAccessException("Только менеджеры могут просматривать свои события");
             }
 
             var manager = await _context.Users
@@ -97,8 +92,11 @@ namespace EventsAPI.Services
             var events = await _context.Events
                 .Include(e => e.Company)
                 .Include(e => e.Manager)
-                .Where(e => e.CompanyId == manager.CompanyId)
-                .Select(e => new EventDto
+                .Include(e => e.Registrations)
+                .ThenInclude(r => r.Student)
+                .Where(e => e.CompanyId == manager.CompanyId && e.ManagerId == manager.Id) 
+                .OrderByDescending(e => e.DateTime)
+                .Select(e => new EventDetailDto
                 {
                     Id = e.Id,
                     Name = e.Name,
@@ -110,7 +108,16 @@ namespace EventsAPI.Services
                     CompanyName = e.Company.Name,
                     ManagerId = e.ManagerId,
                     ManagerName = e.Manager.Name,
-                    RegistrationsCount = e.Registrations.Count
+                    ManagerEmail = e.Manager.Email,
+                    RegistrationsCount = e.Registrations.Count,
+                    Participants = e.Registrations.Select(r => new EventParticipantDto
+                    {
+                        StudentId = r.Student.Id,
+                        StudentName = r.Student.Name,
+                        StudentEmail = r.Student.Email,
+                        RegistrationDate = r.RegistrationDate,
+                        IsApproved = r.Student.IsApproved
+                    }).ToList()
                 })
                 .ToListAsync();
 
@@ -240,28 +247,15 @@ namespace EventsAPI.Services
             _context.Events.Remove(eventEntity);
             await _context.SaveChangesAsync();
         }
-
-        public async Task<List<EventDetailDto>> GetAllEventsWithParticipantsAsync(string userEmail)
+        
+        public async Task<List<EventDetailDto>> GetAllEventsWithParticipantsForDeaneryAsync()
         {
-            var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == userEmail);
-            if (user == null)
-            {
-                throw new Exception("Пользователь не найден");
-            }
 
-            var eventsQuery = _context.Events
+            var events = await _context.Events
                 .Include(e => e.Company)
                 .Include(e => e.Manager)
                 .Include(e => e.Registrations)
                 .ThenInclude(r => r.Student)
-                .AsQueryable();
-
-            if (user.Role == "Manager")
-            {
-                eventsQuery = eventsQuery.Where(e => e.ManagerId == user.Id);
-            }
-
-            var events = await eventsQuery
                 .OrderByDescending(e => e.DateTime)
                 .Select(e => new EventDetailDto
                 {

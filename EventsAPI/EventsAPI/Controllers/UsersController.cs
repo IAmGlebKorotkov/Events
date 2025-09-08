@@ -14,11 +14,13 @@ namespace EventsAPI.Controllers
     {
         private readonly IUserService _userService;
         private readonly IRoleService _roleService;
+        private readonly IEventService _eventService;
 
-        public UsersController(IUserService userService, IRoleService roleService)
+        public UsersController(IUserService userService, IRoleService roleService, IEventService eventService)
         {
             _userService = userService;
             _roleService = roleService;
+            _eventService = eventService;
         }
 
         [HttpGet("pending")]
@@ -39,6 +41,31 @@ namespace EventsAPI.Controllers
 
                 var users = await _userService.GetPendingUsersAsync();
                 return Ok(users);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+        
+        [HttpGet("events/all-with-participants")]
+        public async Task<IActionResult> GetAllEventsWithParticipants()
+        {
+            try
+            {
+                var userEmail = JwtService.GetEmailFromClaims(HttpContext);
+                if (string.IsNullOrEmpty(userEmail))
+                {
+                    return Unauthorized(new { message = "Email not found in token" });
+                }
+
+                if (!await _roleService.IsUserDeanery(userEmail))
+                {
+                    return Forbid();
+                }
+
+                var events = await _eventService.GetAllEventsWithParticipantsForDeaneryAsync();
+                return Ok(events);
             }
             catch (Exception ex)
             {
