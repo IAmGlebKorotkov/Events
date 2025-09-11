@@ -4,7 +4,7 @@ from telegram.ext import ContextTypes, ConversationHandler
 from services.api_client import APIClient
 from services.message_service import MessageService
 from config import TYPING_PASSWORD, CONFIRM_LOGOUT
-from config import REG_TYPING_NAME, REG_TYPING_EMAIL, REG_TYPING_PASSWORD
+from config import REG_TYPING_COMPANY, REG_TYPING_NAME, REG_TYPING_EMAIL, REG_TYPING_PASSWORD
 
 logger = logging.getLogger(__name__)
 
@@ -98,13 +98,23 @@ class ConversationHandlers:
     @staticmethod
     async def choose_register_role(update: Update, context: ContextTypes.DEFAULT_TYPE):
         try:
-            context.user_data['role'] = update.message.text
-            await MessageService.send_with_retry(
-                update,
-                'Введите ваше ФИО:',
-                reply_markup=MessageService.get_cancel_keyboard()
-            )
-            return REG_TYPING_NAME
+            role = update.message.text
+            context.user_data['role'] = role
+            # If Manager, ask for company name first
+            if role.lower() == 'manager':
+                await MessageService.send_with_retry(
+                    update,
+                    'Укажите название вашей компании:',
+                    reply_markup=MessageService.get_cancel_keyboard()
+                )
+                return REG_TYPING_COMPANY
+            else:
+                await MessageService.send_with_retry(
+                    update,
+                    'Введите ваше ФИО:',
+                    reply_markup=MessageService.get_cancel_keyboard()
+                )
+                return REG_TYPING_NAME
         except Exception as e:
             logger.error(f"Error in choose_register_role: {e}")
             return None
@@ -121,6 +131,20 @@ class ConversationHandlers:
             return REG_TYPING_EMAIL
         except Exception as e:
             logger.error(f"Error in input_register_name: {e}")
+            return None
+
+    @staticmethod
+    async def input_register_company(update: Update, context: ContextTypes.DEFAULT_TYPE):
+        try:
+            context.user_data['companyName'] = update.message.text
+            await MessageService.send_with_retry(
+                update,
+                'Введите ваше ФИО:',
+                reply_markup=MessageService.get_cancel_keyboard()
+            )
+            return REG_TYPING_NAME
+        except Exception as e:
+            logger.error(f"Error in input_register_company: {e}")
             return None
 
     @staticmethod

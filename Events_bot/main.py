@@ -2,7 +2,7 @@ import logging
 from telegram.ext import Application, CommandHandler, MessageHandler, CallbackQueryHandler, filters, ConversationHandler
 from config import BOT_TOKEN, TELEGRAM_TIMEOUT
 from config import CHOOSING_ACTION, TYPING_EMAIL, TYPING_PASSWORD, CONFIRM_LOGOUT
-from config import REG_CHOOSING_ROLE, REG_TYPING_NAME, REG_TYPING_EMAIL, REG_TYPING_PASSWORD
+from config import REG_CHOOSING_ROLE, REG_TYPING_COMPANY, REG_TYPING_NAME, REG_TYPING_EMAIL, REG_TYPING_PASSWORD
 from handlers.auth import AuthHandlers
 from handlers.conversation import ConversationHandlers
 from handlers.commands import CommandHandlers
@@ -46,6 +46,9 @@ def main():
                 ],
                 REG_CHOOSING_ROLE: [
                     MessageHandler(filters.Regex('^(Student|Manager)$'), ConversationHandlers.choose_register_role)
+                ],
+                REG_TYPING_COMPANY: [
+                    MessageHandler(filters.TEXT & ~filters.COMMAND, ConversationHandlers.input_register_company)
                 ],
                 REG_TYPING_NAME: [
                     MessageHandler(filters.TEXT & ~filters.COMMAND, ConversationHandlers.input_register_name)

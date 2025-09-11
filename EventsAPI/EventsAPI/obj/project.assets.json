@@ -3604,11 +3604,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/glebkorotkov/Documents/GitHub/Events/EventsAPI/EventsAPI/EventsAPI.csproj",
+      "projectUniqueName": "/Users/glebkorotkov/Documents/GitHub/Events2/EventsAPI/EventsAPI/EventsAPI.csproj",
       "projectName": "EventsAPI",
-      "projectPath": "/Users/glebkorotkov/Documents/GitHub/Events/EventsAPI/EventsAPI/EventsAPI.csproj",
+      "projectPath": "/Users/glebkorotkov/Documents/GitHub/Events2/EventsAPI/EventsAPI/EventsAPI.csproj",
       "packagesPath": "/Users/glebkorotkov/.nuget/packages/",
-      "outputPath": "/Users/glebkorotkov/Documents/GitHub/Events/EventsAPI/EventsAPI/obj/",
+      "outputPath": "/Users/glebkorotkov/Documents/GitHub/Events2/EventsAPI/EventsAPI/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/glebkorotkov/.nuget/NuGet/NuGet.Config"

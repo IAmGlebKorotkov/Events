@@ -41,31 +41,6 @@ namespace EventsAPI.Services
             };
         }
 
-        public async Task AssignManagerToCompanyAsync(Guid companyId, Guid managerId)
-        {
-            var manager = await _context.Users
-                .FirstOrDefaultAsync(u => u.Id == managerId && u.Role == "Manager");
-
-            if (manager == null)
-            {
-                throw new Exception("Менеджер не найден");
-            }
-
-            if (!manager.IsApproved)
-            {
-                throw new Exception("Менеджер не подтвержден");
-            }
-
-            var company = await _context.Companies.FindAsync(companyId);
-            if (company == null)
-            {
-                throw new Exception("Компания не найдена");
-            }
-            
-            manager.CompanyId = companyId;
-            await _context.SaveChangesAsync();
-        }
-
         public async Task<List<CompanyDto>> GetAllCompaniesAsync()
         {
 
@@ -76,7 +51,7 @@ namespace EventsAPI.Services
                 {
                     Id = c.Id,
                     Name = c.Name,
-                    ManagersCount = c.Managers.Count,
+                    ManagersCount = c.Managers.Count(m => m.IsApproved),
                     EventsCount = c.Events.Count,
                 })
                 .ToListAsync();
@@ -100,7 +75,9 @@ namespace EventsAPI.Services
             {
                 Id = company.Id,
                 Name = company.Name,
-                Managers = company.Managers.Select(m => new ManagerDto
+                Managers = company.Managers
+                    .Where(m => m.IsApproved)
+                    .Select(m => new ManagerDto
                 {
                     Id = m.Id,
                     Name = m.Name,

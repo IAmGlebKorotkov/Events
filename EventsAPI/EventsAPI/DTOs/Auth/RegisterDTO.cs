@@ -7,5 +7,6 @@ namespace EventsAPI.DTOs.Auth
         public string Password { get; set; }
         public string Role { get; set; }
         public string? TelegramId { get; set; }
+        public string? CompanyName { get; set; }
     }
 }

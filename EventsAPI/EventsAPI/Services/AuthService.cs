@@ -70,6 +70,25 @@ namespace EventsAPI.Services
                 throw new Exception("Недопустимая роль пользователя");
             }
 
+            Guid? companyId = null;
+            if (registerDto.Role == "Manager")
+            {
+                if (string.IsNullOrWhiteSpace(registerDto.CompanyName))
+                {
+                    throw new Exception("Для роли Manager необходимо указать компанию");
+                }
+
+                var company = await _context.Companies
+                    .FirstOrDefaultAsync(c => c.Name == registerDto.CompanyName);
+
+                if (company == null)
+                {
+                    throw new Exception("Компания с таким названием не существует");
+                }
+
+                companyId = company.Id;
+            }
+
             var user = new User
             {
                 Id = Guid.NewGuid(), 
@@ -79,7 +98,7 @@ namespace EventsAPI.Services
                 Role = registerDto.Role,
                 IsApproved = false,
                 TelegramId = registerDto.TelegramId,
-                CompanyId = null
+                CompanyId = companyId
             };
 
             _context.Users.Add(user);

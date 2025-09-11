@@ -8581,3 +8581,1102 @@ telegram.error.NetworkError: httpx.ReadError:
 2025-09-11 13:40:38,461 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
 2025-09-11 13:41:30,680 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
 2025-09-11 13:42:22,817 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 13:43:14,978 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 13:44:07,160 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 13:44:59,289 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 13:48:02,520 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 13:48:54,698 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 13:49:46,837 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 13:50:38,966 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 13:51:42,682 - telegram.ext.Updater - ERROR - Error while getting Updates: httpx.ReadError: 
+2025-09-11 13:51:42,687 - __main__ - ERROR - Exception while handling an update:
+Traceback (most recent call last):
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/httpx/_transports/default.py", line 66, in map_httpcore_exceptions
+    yield
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/httpx/_transports/default.py", line 366, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/httpcore/_async/connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/httpcore/_async/connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/httpcore/_async/connection.py", line 103, in handle_async_request
+    return await self._connection.handle_async_request(request)
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/httpcore/_async/http11.py", line 136, in handle_async_request
+    raise exc
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/httpcore/_async/http11.py", line 106, in handle_async_request
+    ) = await self._receive_response_headers(**kwargs)
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/httpcore/_async/http11.py", line 177, in _receive_response_headers
+    event = await self._receive_event(timeout=timeout)
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/httpcore/_async/http11.py", line 217, in _receive_event
+    data = await self._network_stream.read(
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/httpcore/_backends/anyio.py", line 37, in read
+    return b""
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 135, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ReadError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/telegram/request/_httpxrequest.py", line 268, in do_request
+    res = await self._client.request(
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/httpx/_client.py", line 1530, in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/httpx/_client.py", line 1617, in send
+    response = await self._send_handling_auth(
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/httpx/_client.py", line 1645, in _send_handling_auth
+    response = await self._send_handling_redirects(
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/httpx/_client.py", line 1682, in _send_handling_redirects
+    response = await self._send_single_request(request)
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/httpx/_client.py", line 1719, in _send_single_request
+    response = await transport.handle_async_request(request)
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/httpx/_transports/default.py", line 366, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 135, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/httpx/_transports/default.py", line 83, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ReadError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/telegram/ext/_updater.py", line 688, in _network_loop_retry
+    if not await action_cb():
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/telegram/ext/_updater.py", line 384, in polling_action_cb
+    raise exc
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/telegram/ext/_updater.py", line 373, in polling_action_cb
+    updates = await self.bot.get_updates(
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/telegram/ext/_extbot.py", line 558, in get_updates
+    updates = await super().get_updates(
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/telegram/_bot.py", line 525, in decorator
+    result = await func(self, *args, **kwargs)  # skipcq: PYL-E1102
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/telegram/_bot.py", line 3584, in get_updates
+    await self._post(
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/telegram/_bot.py", line 613, in _post
+    return await self._do_post(
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/telegram/ext/_extbot.py", line 340, in _do_post
+    return await super()._do_post(
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/telegram/_bot.py", line 641, in _do_post
+    return await request.post(
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/telegram/request/_baserequest.py", line 200, in post
+    result = await self._request_wrapper(
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/telegram/request/_baserequest.py", line 340, in _request_wrapper
+    raise exc
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/telegram/request/_baserequest.py", line 330, in _request_wrapper
+    code, payload = await self.do_request(
+  File "/Users/glebkorotkov/PycharmProjects/Ivents_bot/.venv/lib/python3.9/site-packages/telegram/request/_httpxrequest.py", line 292, in do_request
+    raise NetworkError(f"httpx.{err.__class__.__name__}: {err}") from err
+telegram.error.NetworkError: httpx.ReadError: 
+2025-09-11 13:52:36,370 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 13:52:59,936 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 13:52:59,939 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2025-09-11 13:52:59,941 - telegram.ext.Application - INFO - Application.stop() complete
+2025-09-11 13:53:01,571 - __main__ - INFO - Бот запускается...
+2025-09-11 13:53:02,174 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getMe "HTTP/1.1 200 OK"
+2025-09-11 13:53:02,294 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/deleteWebhook "HTTP/1.1 200 OK"
+2025-09-11 13:53:02,296 - telegram.ext.Application - INFO - Application started
+2025-09-11 13:53:12,362 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 13:53:12,971 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 13:53:14,490 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 13:53:14,665 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 13:53:26,789 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 13:53:27,401 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 13:53:30,244 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 13:53:30,431 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 13:53:30,432 - services.api_client - INFO - Login attempt for: deanery@university.edu
+2025-09-11 13:53:30,624 - services.api_client - INFO - Login response status: 400
+2025-09-11 13:53:30,624 - services.api_client - INFO - Login response: {"message":"Value cannot be null. (Parameter 's')"}
+2025-09-11 13:53:30,624 - services.api_client - WARNING - Login failed: 400
+2025-09-11 13:53:30,774 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 13:54:07,173 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 13:54:07,831 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 13:54:17,307 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 13:54:17,983 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 13:54:19,449 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 13:54:19,625 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 13:54:22,847 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 13:54:23,041 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 13:54:23,043 - services.api_client - INFO - Login attempt for: deanery@university.edu
+2025-09-11 13:54:23,509 - services.api_client - INFO - Login response status: 200
+2025-09-11 13:54:23,509 - services.api_client - INFO - Login response: {"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImRlYW5lcnlAdW5pdmVyc2l0eS5lZHUiLCJleHAiOjE3NTc2MDI0NjMsImlzcyI6IkV2ZW50c0FQSSIsImF1ZCI6IkV2ZW50c0FQSVVzZXJzIn0.sb4FS1L1DjwjnM-0gdt7NwIi8WoMB15CworBpFjyRCU","user":null,"requiresApproval":false}
+2025-09-11 13:54:23,509 - services.api_client - INFO - Login successful for deanery@university.edu
+2025-09-11 13:54:23,509 - handlers.conversation - INFO - Token saved: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 13:54:23,509 - services.api_client - INFO - Getting profile with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 13:54:23,627 - services.api_client - INFO - Profile response status: 200
+2025-09-11 13:54:23,754 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 400 Bad Request"
+2025-09-11 13:54:23,754 - services.message_service - WARNING - Attempt 1 failed: Object expected as reply markup
+2025-09-11 13:54:25,875 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 400 Bad Request"
+2025-09-11 13:54:25,876 - services.message_service - WARNING - Attempt 2 failed: Object expected as reply markup
+2025-09-11 13:54:27,999 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 400 Bad Request"
+2025-09-11 13:54:28,002 - services.message_service - WARNING - Attempt 3 failed: Object expected as reply markup
+2025-09-11 13:54:28,002 - services.message_service - ERROR - Failed to send message after 3 attempts
+2025-09-11 13:55:14,425 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 13:55:14,427 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2025-09-11 13:55:14,427 - telegram.ext.Application - INFO - Application.stop() complete
+2025-09-11 13:58:44,893 - __main__ - INFO - Бот запускается...
+2025-09-11 13:58:45,320 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getMe "HTTP/1.1 200 OK"
+2025-09-11 13:58:45,403 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/deleteWebhook "HTTP/1.1 200 OK"
+2025-09-11 13:58:45,403 - telegram.ext.Application - INFO - Application started
+2025-09-11 13:59:01,377 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 13:59:01,767 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 13:59:03,720 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 13:59:03,869 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 13:59:06,096 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 13:59:06,211 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 13:59:12,994 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 13:59:13,352 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 13:59:16,292 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 13:59:16,399 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 13:59:16,400 - services.api_client - INFO - Login attempt for: deanery@university.edu
+2025-09-11 13:59:16,907 - services.api_client - INFO - Login response status: 200
+2025-09-11 13:59:16,907 - services.api_client - INFO - Login response: {"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImRlYW5lcnlAdW5pdmVyc2l0eS5lZHUiLCJleHAiOjE3NTc2MDI3NTYsImlzcyI6IkV2ZW50c0FQSSIsImF1ZCI6IkV2ZW50c0FQSVVzZXJzIn0.w1-F3JKevRecke-dcTkDNfOz7MZO1eebza7emRuf7as","user":null,"requiresApproval":false}
+2025-09-11 13:59:16,907 - services.api_client - INFO - Login successful for deanery@university.edu
+2025-09-11 13:59:16,908 - handlers.conversation - INFO - Token saved: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 13:59:16,908 - services.api_client - INFO - Getting profile with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 13:59:17,025 - services.api_client - INFO - Profile response status: 200
+2025-09-11 13:59:17,112 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 400 Bad Request"
+2025-09-11 13:59:17,112 - services.message_service - WARNING - Attempt 1 failed: Object expected as reply markup
+2025-09-11 13:59:19,195 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 400 Bad Request"
+2025-09-11 13:59:19,196 - services.message_service - WARNING - Attempt 2 failed: Object expected as reply markup
+2025-09-11 13:59:21,283 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 400 Bad Request"
+2025-09-11 13:59:21,285 - services.message_service - WARNING - Attempt 3 failed: Object expected as reply markup
+2025-09-11 13:59:21,285 - services.message_service - ERROR - Failed to send message after 3 attempts
+2025-09-11 14:00:08,405 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:01:00,599 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:01:52,700 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:02:44,822 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:03:36,916 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:04:29,016 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:05:21,193 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:06:13,310 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:07:05,432 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:07:57,560 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:08:49,683 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:09:41,802 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:10:33,943 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:26:09,305 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:27:01,457 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:27:53,583 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:28:45,688 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:29:37,832 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:30:30,052 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:31:22,292 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:32:14,404 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:33:06,506 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:33:58,659 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:34:50,781 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:35:42,901 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:36:35,030 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:37:27,247 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:38:19,369 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:39:11,595 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:40:03,716 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:40:55,945 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:41:48,166 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:42:40,293 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:43:32,398 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:44:24,498 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:45:16,659 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:46:08,755 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:47:00,879 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:47:53,096 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:48:45,321 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:49:37,550 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:50:29,663 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:51:21,774 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:52:13,910 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:53:06,006 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:53:58,107 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:54:50,278 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:55:42,501 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:56:34,624 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:57:26,847 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:58:18,975 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 14:59:11,194 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:00:03,306 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:00:55,436 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:01:47,558 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:02:39,658 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:03:31,799 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:04:24,024 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:05:16,147 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:06:08,248 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:07:00,350 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:07:52,451 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:08:44,561 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:09:36,661 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:10:28,876 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:11:21,012 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:12:13,224 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:13:05,339 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:13:57,438 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:14:49,587 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:15:41,709 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:16:33,807 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:17:25,951 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:18:18,175 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:19:10,277 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:20:02,389 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:20:54,487 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:21:46,594 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:22:38,724 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:23:30,904 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:24:23,025 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:25:15,122 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:26:07,221 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:26:59,391 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:27:51,497 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:28:43,635 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:29:35,739 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:30:27,884 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:31:19,984 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:32:12,081 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:33:04,243 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:33:56,342 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:34:48,486 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:35:40,585 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:36:32,733 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:37:24,954 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:38:17,102 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:39:09,329 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:40:01,428 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:40:53,577 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:41:45,704 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:42:37,813 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:43:29,976 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:44:22,178 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:45:14,279 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:46:01,694 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:46:01,697 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2025-09-11 15:46:01,698 - telegram.ext.Application - INFO - Application.stop() complete
+2025-09-11 15:46:03,826 - __main__ - INFO - Бот запускается...
+2025-09-11 15:46:04,171 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getMe "HTTP/1.1 200 OK"
+2025-09-11 15:46:04,256 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/deleteWebhook "HTTP/1.1 200 OK"
+2025-09-11 15:46:04,258 - telegram.ext.Application - INFO - Application started
+2025-09-11 15:46:12,103 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:46:12,559 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 15:46:19,809 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:46:20,193 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 15:46:21,897 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:46:22,005 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 15:46:29,473 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:46:29,886 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 15:46:29,888 - services.api_client - INFO - Login attempt for: deanery@university.edu
+2025-09-11 15:46:29,998 - services.api_client - INFO - Login response status: 200
+2025-09-11 15:46:29,998 - services.api_client - INFO - Login response: {"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImRlYW5lcnlAdW5pdmVyc2l0eS5lZHUiLCJleHAiOjE3NTc2MDkxODksImlzcyI6IkV2ZW50c0FQSSIsImF1ZCI6IkV2ZW50c0FQSVVzZXJzIn0.rL2Osa0Rs99mlehDjjDgG6OPSBbpQG1SUUj187C0z3w","user":null,"requiresApproval":false}
+2025-09-11 15:46:29,998 - services.api_client - INFO - Login successful for deanery@university.edu
+2025-09-11 15:46:29,998 - handlers.conversation - INFO - Token saved: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 15:46:29,998 - services.api_client - INFO - Getting profile with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 15:46:30,024 - services.api_client - INFO - Profile response status: 200
+2025-09-11 15:46:30,109 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 400 Bad Request"
+2025-09-11 15:46:30,110 - services.message_service - WARNING - Attempt 1 failed: Object expected as reply markup
+2025-09-11 15:46:32,197 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 400 Bad Request"
+2025-09-11 15:46:32,198 - services.message_service - WARNING - Attempt 2 failed: Object expected as reply markup
+2025-09-11 15:46:34,285 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 400 Bad Request"
+2025-09-11 15:46:34,287 - services.message_service - WARNING - Attempt 3 failed: Object expected as reply markup
+2025-09-11 15:46:34,287 - services.message_service - ERROR - Failed to send message after 3 attempts
+2025-09-11 15:47:21,590 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:48:13,712 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:49:05,958 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:49:55,147 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:49:55,148 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2025-09-11 15:49:55,149 - telegram.ext.Application - INFO - Application.stop() complete
+2025-09-11 15:49:56,741 - __main__ - INFO - Бот запускается...
+2025-09-11 15:49:57,088 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getMe "HTTP/1.1 200 OK"
+2025-09-11 15:49:57,180 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/deleteWebhook "HTTP/1.1 200 OK"
+2025-09-11 15:49:57,187 - telegram.ext.Application - INFO - Application started
+2025-09-11 15:50:00,751 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:50:00,868 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 15:50:02,854 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:50:03,065 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 15:50:07,505 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:50:07,682 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 15:50:11,227 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:50:11,363 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 15:50:11,364 - services.api_client - INFO - Login attempt for: deanery@university.edu
+2025-09-11 15:50:11,479 - services.api_client - INFO - Login response status: 200
+2025-09-11 15:50:11,479 - services.api_client - INFO - Login response: {"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImRlYW5lcnlAdW5pdmVyc2l0eS5lZHUiLCJleHAiOjE3NTc2MDk0MTEsImlzcyI6IkV2ZW50c0FQSSIsImF1ZCI6IkV2ZW50c0FQSVVzZXJzIn0.YjEQkvkQi23OEwz5DCc5AKnpJp9uNBAMOacAE2cFmu8","user":null,"requiresApproval":false}
+2025-09-11 15:50:11,479 - services.api_client - INFO - Login successful for deanery@university.edu
+2025-09-11 15:50:11,479 - handlers.conversation - INFO - Token saved: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 15:50:11,479 - services.api_client - INFO - Getting profile with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 15:50:11,502 - services.api_client - INFO - Profile response status: 200
+2025-09-11 15:50:11,719 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 15:50:17,380 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:50:17,386 - handlers.commands - INFO - handle_message called with text: 'Мой профиль'
+2025-09-11 15:50:17,386 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 15:50:17,386 - handlers.commands - INFO - Profile button pressed: 'Мой профиль'
+2025-09-11 15:50:17,387 - services.api_client - INFO - Getting profile with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 15:50:17,413 - services.api_client - INFO - Profile response status: 200
+2025-09-11 15:50:17,790 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 15:50:33,181 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:50:33,188 - handlers.commands - INFO - handle_message called with text: 'Компании'
+2025-09-11 15:50:33,188 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 15:50:33,188 - handlers.commands - INFO - Admin: companies submenu
+2025-09-11 15:50:33,572 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 15:50:39,274 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:50:39,275 - handlers.commands - INFO - handle_message called with text: '⬅️ Назад'
+2025-09-11 15:50:39,276 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 15:50:39,639 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 15:50:41,362 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:50:41,363 - handlers.commands - INFO - handle_message called with text: 'Пользователи'
+2025-09-11 15:50:41,363 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 15:50:41,363 - handlers.commands - INFO - Admin: users submenu
+2025-09-11 15:50:41,469 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 15:50:44,132 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:50:44,134 - handlers.commands - INFO - handle_message called with text: '⬅️ Назад'
+2025-09-11 15:50:44,134 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 15:50:44,251 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 15:51:36,227 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:52:28,380 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:53:20,505 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:54:12,621 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:55:04,718 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:55:56,811 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:56:48,911 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:57:06,239 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:57:06,243 - handlers.commands - INFO - handle_message called with text: 'Компании'
+2025-09-11 15:57:06,243 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 15:57:06,243 - handlers.commands - INFO - Admin: companies submenu
+2025-09-11 15:57:06,636 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 15:57:58,370 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:58:50,560 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 15:59:42,686 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:00:34,809 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:01:26,928 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:02:19,028 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:03:11,128 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:04:03,304 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:04:37,829 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:04:37,831 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2025-09-11 16:04:37,832 - telegram.ext.Application - INFO - Application.stop() complete
+2025-09-11 16:07:48,577 - __main__ - INFO - Бот запускается...
+2025-09-11 16:07:48,944 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getMe "HTTP/1.1 200 OK"
+2025-09-11 16:07:49,031 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/deleteWebhook "HTTP/1.1 200 OK"
+2025-09-11 16:07:49,032 - telegram.ext.Application - INFO - Application started
+2025-09-11 16:07:58,693 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:07:59,066 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:08:09,990 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:08:10,378 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:08:12,078 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:08:12,188 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:08:14,776 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:08:14,888 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:08:14,890 - services.api_client - INFO - Login attempt for: deanery@university.edu
+2025-09-11 16:08:14,950 - services.api_client - INFO - Login response status: 200
+2025-09-11 16:08:14,950 - services.api_client - INFO - Login response: {"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImRlYW5lcnlAdW5pdmVyc2l0eS5lZHUiLCJleHAiOjE3NTc2MTA0OTQsImlzcyI6IkV2ZW50c0FQSSIsImF1ZCI6IkV2ZW50c0FQSVVzZXJzIn0.wIo4hump1gzGu4glhw0E5LwanZaNFn6D1bDmf3UUnmg","user":null,"requiresApproval":false}
+2025-09-11 16:08:14,950 - services.api_client - INFO - Login successful for deanery@university.edu
+2025-09-11 16:08:14,951 - handlers.conversation - INFO - Token saved: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 16:08:14,951 - services.api_client - INFO - Getting profile with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 16:08:14,970 - services.api_client - INFO - Profile response status: 200
+2025-09-11 16:08:15,085 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:08:16,866 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:08:16,870 - handlers.commands - INFO - handle_message called with text: 'Компании'
+2025-09-11 16:08:16,870 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 16:08:16,870 - handlers.commands - INFO - Admin: companies submenu
+2025-09-11 16:08:16,999 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:08:20,843 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:08:20,844 - handlers.commands - INFO - handle_message called with text: 'Просмотр компаний'
+2025-09-11 16:08:20,844 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 16:08:20,844 - handlers.commands - INFO - Admin: list companies
+2025-09-11 16:08:20,950 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:08:20,951 - services.api_client - INFO - Getting companies list...
+2025-09-11 16:08:20,979 - services.api_client - INFO - Companies list status: 200
+2025-09-11 16:08:20,980 - services.api_client - INFO - Retrieved 1 companies
+2025-09-11 16:08:21,088 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:08:22,929 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:08:23,023 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/answerCallbackQuery "HTTP/1.1 200 OK"
+2025-09-11 16:08:23,025 - handlers.commands - INFO - Callback query received: company_f4148a8c-c763-4a3f-a677-040f96abc46f
+2025-09-11 16:08:23,138 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/editMessageText "HTTP/1.1 200 OK"
+2025-09-11 16:08:23,139 - services.api_client - INFO - Getting company detail f4148a8c-c763-4a3f-a677-040f96abc46f...
+2025-09-11 16:08:23,167 - services.api_client - INFO - Company detail status: 200
+2025-09-11 16:08:23,168 - services.message_service - WARNING - Error parsing company event date '2025-09-09T20:04:35.68+00:00': Invalid isoformat string: '2025-09-09T20:04:35.68+00:00'
+2025-09-11 16:08:23,168 - services.message_service - WARNING - Error parsing company deadline date '2025-09-09T20:04:35.68+00:00': Invalid isoformat string: '2025-09-09T20:04:35.68+00:00'
+2025-09-11 16:08:23,168 - handlers.commands - ERROR - Error in show_company_detail_callback: local variable 'e' referenced before assignment
+2025-09-11 16:08:23,274 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/editMessageText "HTTP/1.1 200 OK"
+2025-09-11 16:08:47,179 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:08:47,183 - handlers.commands - INFO - handle_message called with text: 'Просмотр компаний'
+2025-09-11 16:08:47,183 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 16:08:47,183 - handlers.commands - INFO - Admin: list companies
+2025-09-11 16:08:47,556 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:08:47,558 - services.api_client - INFO - Getting companies list...
+2025-09-11 16:08:47,950 - services.api_client - INFO - Companies list status: 200
+2025-09-11 16:08:47,950 - services.api_client - INFO - Retrieved 1 companies
+2025-09-11 16:08:48,119 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:08:49,435 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:08:49,615 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/answerCallbackQuery "HTTP/1.1 200 OK"
+2025-09-11 16:08:49,616 - handlers.commands - INFO - Callback query received: company_f4148a8c-c763-4a3f-a677-040f96abc46f
+2025-09-11 16:08:49,762 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/editMessageText "HTTP/1.1 200 OK"
+2025-09-11 16:08:49,764 - services.api_client - INFO - Getting company detail f4148a8c-c763-4a3f-a677-040f96abc46f...
+2025-09-11 16:08:49,936 - services.api_client - INFO - Company detail status: 200
+2025-09-11 16:08:49,937 - services.message_service - WARNING - Error parsing company event date '2025-09-09T20:04:35.68+00:00': Invalid isoformat string: '2025-09-09T20:04:35.68+00:00'
+2025-09-11 16:08:49,937 - services.message_service - WARNING - Error parsing company deadline date '2025-09-09T20:04:35.68+00:00': Invalid isoformat string: '2025-09-09T20:04:35.68+00:00'
+2025-09-11 16:08:49,938 - handlers.commands - ERROR - Error in show_company_detail_callback: local variable 'e' referenced before assignment
+2025-09-11 16:08:50,070 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/editMessageText "HTTP/1.1 200 OK"
+2025-09-11 16:09:41,634 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:10:33,733 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:11:25,832 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:11:42,038 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:11:42,043 - handlers.commands - INFO - handle_message called with text: '⬅️ Назад'
+2025-09-11 16:11:42,043 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 16:11:42,438 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:11:51,105 - __main__ - INFO - Бот запускается...
+2025-09-11 16:11:51,455 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getMe "HTTP/1.1 200 OK"
+2025-09-11 16:11:51,544 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/deleteWebhook "HTTP/1.1 200 OK"
+2025-09-11 16:11:51,546 - telegram.ext.Application - INFO - Application started
+2025-09-11 16:11:56,012 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:11:56,016 - handlers.commands - INFO - handle_message called with text: 'Компании'
+2025-09-11 16:11:56,016 - handlers.commands - INFO - User data keys: []
+2025-09-11 16:11:56,016 - handlers.commands - INFO - Admin: companies submenu
+2025-09-11 16:11:56,147 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:11:58,428 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:11:58,428 - handlers.commands - INFO - handle_message called with text: 'Просмотр компаний'
+2025-09-11 16:11:58,428 - handlers.commands - INFO - User data keys: []
+2025-09-11 16:11:58,428 - handlers.commands - INFO - Admin: list companies
+2025-09-11 16:11:58,592 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:12:00,517 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:12:00,633 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:12:02,608 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:12:02,805 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:12:09,726 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:12:10,124 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:12:13,140 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:12:13,289 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:12:13,291 - services.api_client - INFO - Login attempt for: deanery@university.edu
+2025-09-11 16:12:13,397 - services.api_client - INFO - Login response status: 200
+2025-09-11 16:12:13,397 - services.api_client - INFO - Login response: {"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImRlYW5lcnlAdW5pdmVyc2l0eS5lZHUiLCJleHAiOjE3NTc2MTA3MzMsImlzcyI6IkV2ZW50c0FQSSIsImF1ZCI6IkV2ZW50c0FQSVVzZXJzIn0.U1B37QzLoZrTaYeIp24lT-QGnN9K3akQP1xozkcl6No","user":null,"requiresApproval":false}
+2025-09-11 16:12:13,397 - services.api_client - INFO - Login successful for deanery@university.edu
+2025-09-11 16:12:13,398 - handlers.conversation - INFO - Token saved: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 16:12:13,398 - services.api_client - INFO - Getting profile with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 16:12:13,439 - services.api_client - INFO - Profile response status: 200
+2025-09-11 16:12:13,547 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:12:15,786 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:12:15,788 - handlers.commands - INFO - handle_message called with text: 'Компании'
+2025-09-11 16:12:15,788 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 16:12:15,788 - handlers.commands - INFO - Admin: companies submenu
+2025-09-11 16:12:15,894 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:12:17,877 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:12:17,879 - handlers.commands - INFO - handle_message called with text: 'Просмотр компаний'
+2025-09-11 16:12:17,879 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 16:12:17,879 - handlers.commands - INFO - Admin: list companies
+2025-09-11 16:12:17,995 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:12:17,996 - services.api_client - INFO - Getting companies list...
+2025-09-11 16:12:18,017 - services.api_client - INFO - Companies list status: 200
+2025-09-11 16:12:18,017 - services.api_client - INFO - Retrieved 1 companies
+2025-09-11 16:12:18,160 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:12:19,965 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:12:20,072 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/answerCallbackQuery "HTTP/1.1 200 OK"
+2025-09-11 16:12:20,073 - handlers.commands - INFO - Callback query received: company_f4148a8c-c763-4a3f-a677-040f96abc46f
+2025-09-11 16:12:20,175 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/editMessageText "HTTP/1.1 200 OK"
+2025-09-11 16:12:20,177 - services.api_client - INFO - Getting company detail f4148a8c-c763-4a3f-a677-040f96abc46f...
+2025-09-11 16:12:20,203 - services.api_client - INFO - Company detail status: 200
+2025-09-11 16:12:20,203 - services.message_service - WARNING - Error parsing company date '2025-09-09T20:04:35.68': Invalid isoformat string: '2025-09-09T20:04:35.68+00:00'
+2025-09-11 16:12:20,203 - services.message_service - WARNING - Error parsing company date '2025-09-09T20:04:35.68': Invalid isoformat string: '2025-09-09T20:04:35.68+00:00'
+2025-09-11 16:12:20,203 - services.message_service - WARNING - Error parsing company date '2025-11-09T20:04:35.68': Invalid isoformat string: '2025-11-09T20:04:35.68+00:00'
+2025-09-11 16:12:20,203 - services.message_service - WARNING - Error parsing company date '2025-11-09T20:04:35.68': Invalid isoformat string: '2025-11-09T20:04:35.68+00:00'
+2025-09-11 16:12:20,317 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/editMessageText "HTTP/1.1 200 OK"
+2025-09-11 16:12:32,778 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:12:32,780 - handlers.commands - INFO - handle_message called with text: 'Просмотр компаний'
+2025-09-11 16:12:32,781 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 16:12:32,781 - handlers.commands - INFO - Admin: list companies
+2025-09-11 16:12:33,224 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:12:33,226 - services.api_client - INFO - Getting companies list...
+2025-09-11 16:12:33,249 - services.api_client - INFO - Companies list status: 200
+2025-09-11 16:12:33,250 - services.api_client - INFO - Retrieved 1 companies
+2025-09-11 16:12:33,432 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:13:24,973 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:14:17,101 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:15:09,193 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:16:01,343 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:16:53,461 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:17:45,562 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:18:37,707 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:19:29,829 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:20:21,958 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:21:14,067 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:21:23,389 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:21:23,392 - handlers.commands - INFO - handle_message called with text: 'Создать компанию'
+2025-09-11 16:21:23,392 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 16:21:23,392 - handlers.commands - INFO - Admin: create company flow start
+2025-09-11 16:21:23,907 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:21:28,361 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:21:28,363 - handlers.commands - INFO - handle_message called with text: 'Т-Банк'
+2025-09-11 16:21:28,363 - handlers.commands - INFO - User data keys: ['action', 'auth_token', 'create_company']
+2025-09-11 16:21:28,489 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:21:28,491 - services.api_client - INFO - Creating company with payload: {'name': 'Т-Банк'}
+2025-09-11 16:21:28,780 - services.api_client - INFO - Create company status: 200
+2025-09-11 16:21:28,780 - services.api_client - INFO - Create company response: {"id":"4886928c-7270-423f-a74a-767fe10dea39","name":"Т-Банк","managersCount":0,"eventsCount":0}
+2025-09-11 16:21:28,892 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:21:30,449 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:21:30,451 - handlers.commands - INFO - handle_message called with text: 'Просмотр компаний'
+2025-09-11 16:21:30,451 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 16:21:30,452 - handlers.commands - INFO - Admin: list companies
+2025-09-11 16:21:30,562 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:21:30,564 - services.api_client - INFO - Getting companies list...
+2025-09-11 16:21:30,588 - services.api_client - INFO - Companies list status: 200
+2025-09-11 16:21:30,588 - services.api_client - INFO - Retrieved 2 companies
+2025-09-11 16:21:30,705 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:22:22,586 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:23:14,809 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:24:06,933 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:24:59,032 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:25:51,172 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:26:43,294 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:27:35,393 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:28:27,541 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:29:19,640 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:30:11,795 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:31:03,896 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:31:56,036 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:32:48,314 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:33:40,417 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:37:47,195 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:38:39,328 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:39:31,524 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:40:23,621 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:41:15,770 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:42:07,868 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:42:59,978 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:43:52,078 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:44:44,239 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:45:36,359 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:46:28,465 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:46:46,552 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:46:46,554 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2025-09-11 16:46:46,554 - telegram.ext.Application - INFO - Application.stop() complete
+2025-09-11 16:46:47,819 - __main__ - INFO - Бот запускается...
+2025-09-11 16:46:48,176 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getMe "HTTP/1.1 200 OK"
+2025-09-11 16:46:48,260 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/deleteWebhook "HTTP/1.1 200 OK"
+2025-09-11 16:46:48,262 - telegram.ext.Application - INFO - Application started
+2025-09-11 16:46:56,830 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:46:57,201 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:47:00,915 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:47:01,042 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:47:12,591 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:47:13,001 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:47:16,219 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:47:16,327 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:47:16,329 - services.api_client - INFO - Login attempt for: deanery@university.edu
+2025-09-11 16:47:16,384 - services.api_client - INFO - Login response status: 200
+2025-09-11 16:47:16,384 - services.api_client - INFO - Login response: {"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImRlYW5lcnlAdW5pdmVyc2l0eS5lZHUiLCJleHAiOjE3NTc2MTI4MzYsImlzcyI6IkV2ZW50c0FQSSIsImF1ZCI6IkV2ZW50c0FQSVVzZXJzIn0.7g9YKJz7fW8Qv80fjn6ngNF8OdISG5N6NKWzsQ7YR5Q","user":null,"requiresApproval":false}
+2025-09-11 16:47:16,384 - services.api_client - INFO - Login successful for deanery@university.edu
+2025-09-11 16:47:16,385 - handlers.conversation - INFO - Token saved: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 16:47:16,385 - services.api_client - INFO - Getting profile with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 16:47:16,403 - services.api_client - INFO - Profile response status: 200
+2025-09-11 16:47:16,532 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:47:18,956 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:47:18,960 - handlers.commands - INFO - handle_message called with text: 'Компании'
+2025-09-11 16:47:18,960 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 16:47:18,960 - handlers.commands - INFO - Admin: companies submenu
+2025-09-11 16:47:19,072 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:47:21,047 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:47:21,049 - handlers.commands - INFO - handle_message called with text: 'Просмотр всех событий'
+2025-09-11 16:47:21,050 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 16:47:21,050 - handlers.commands - INFO - Admin: prompt all events paging
+2025-09-11 16:47:21,189 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:47:25,952 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:47:25,954 - handlers.commands - INFO - handle_message called with text: '10 1'
+2025-09-11 16:47:25,955 - handlers.commands - INFO - User data keys: ['action', 'auth_token', 'all_events']
+2025-09-11 16:47:26,096 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:47:26,098 - services.api_client - INFO - Getting all events with participants page=1 size=10...
+2025-09-11 16:47:26,125 - services.api_client - INFO - All events status: 200
+2025-09-11 16:47:26,125 - services.message_service - WARNING - Error parsing all-events date '2025-11-09T20:04:35.68': Invalid isoformat string: '2025-11-09T20:04:35.68+00:00'
+2025-09-11 16:47:26,125 - services.message_service - WARNING - Error parsing all-events date '2025-11-09T20:04:35.68': Invalid isoformat string: '2025-11-09T20:04:35.68+00:00'
+2025-09-11 16:47:26,126 - services.message_service - WARNING - Error parsing all-events date '2025-09-09T20:04:35.68': Invalid isoformat string: '2025-09-09T20:04:35.68+00:00'
+2025-09-11 16:47:26,126 - services.message_service - WARNING - Error parsing all-events date '2025-09-09T20:04:35.68': Invalid isoformat string: '2025-09-09T20:04:35.68+00:00'
+2025-09-11 16:47:26,249 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:47:39,961 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:47:39,963 - handlers.commands - INFO - handle_message called with text: 'Отмена'
+2025-09-11 16:47:39,963 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 16:47:50,209 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:47:50,211 - handlers.commands - INFO - handle_message called with text: '3 2'
+2025-09-11 16:47:50,212 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 16:48:42,322 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:49:34,439 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:50:26,531 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:51:18,687 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:51:40,428 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:51:40,431 - services.api_client - INFO - Getting profile with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 16:51:40,489 - services.api_client - INFO - Profile response status: 200
+2025-09-11 16:51:40,880 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:52:03,521 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:52:03,523 - handlers.commands - INFO - handle_message called with text: 'Компании'
+2025-09-11 16:52:03,523 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 16:52:03,523 - handlers.commands - INFO - Admin: companies submenu
+2025-09-11 16:52:03,883 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:52:08,926 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:52:08,931 - handlers.commands - INFO - handle_message called with text: '⬅️ Назад'
+2025-09-11 16:52:08,931 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 16:52:09,301 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:52:15,183 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:52:15,184 - handlers.commands - INFO - handle_message called with text: 'Пользователи'
+2025-09-11 16:52:15,185 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 16:52:15,185 - handlers.commands - INFO - Admin: users submenu
+2025-09-11 16:52:15,589 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:53:07,280 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:53:39,488 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:53:39,491 - handlers.commands - INFO - handle_message called with text: '⬅️ Назад'
+2025-09-11 16:53:39,492 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 16:53:39,883 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 16:54:31,615 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:55:23,711 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:56:15,861 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:57:07,954 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:58:00,050 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:58:52,226 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 16:59:44,316 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:00:36,453 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:01:28,548 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:02:20,651 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:03:12,764 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:04:04,937 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:04:57,040 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:05:49,193 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:06:41,409 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:07:33,506 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:08:25,655 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:09:17,775 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:10:09,897 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:11:01,993 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:11:44,583 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:11:44,585 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2025-09-11 17:11:44,586 - telegram.ext.Application - INFO - Application.stop() complete
+2025-09-11 17:11:44,950 - __main__ - INFO - Бот запускается...
+2025-09-11 17:11:45,306 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getMe "HTTP/1.1 200 OK"
+2025-09-11 17:11:45,407 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/deleteWebhook "HTTP/1.1 200 OK"
+2025-09-11 17:11:45,407 - telegram.ext.Application - INFO - Application started
+2025-09-11 17:11:50,360 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:11:50,362 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2025-09-11 17:11:50,362 - telegram.ext.Application - INFO - Application.stop() complete
+2025-09-11 17:55:13,800 - __main__ - INFO - Бот запускается...
+2025-09-11 17:55:14,180 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getMe "HTTP/1.1 200 OK"
+2025-09-11 17:55:14,263 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/deleteWebhook "HTTP/1.1 200 OK"
+2025-09-11 17:55:14,266 - telegram.ext.Application - INFO - Application started
+2025-09-11 17:55:22,458 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:55:22,829 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:55:24,876 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:55:24,985 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:55:27,899 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:55:28,021 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:55:35,576 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:55:36,037 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:55:45,305 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:55:45,720 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:55:54,166 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:55:54,598 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:56:00,770 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:56:00,771 - services.api_client - INFO - Registration attempt: {'name': 'Коротков Глеб Алексеевич', 'email': 'egor@gmail.com', 'password': '2908', 'role': 'Manager', 'telegramId': '856831734', 'companyName': 'Т-Банк'}
+2025-09-11 17:56:01,091 - services.api_client - INFO - Register response status: 200
+2025-09-11 17:56:01,091 - services.api_client - INFO - Register response: {"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImVnb3JAZ21haWwuY29tIiwiZXhwIjoxNzU3NjE2OTYxLCJpc3MiOiJFdmVudHNBUEkiLCJhdWQiOiJFdmVudHNBUElVc2VycyJ9.DOduNnSbE38uaX5BCtE--NQ55Iwjt5pu2J3PJJWpK5U","user":null,"requiresApproval":true}
+2025-09-11 17:56:01,091 - handlers.conversation - INFO - Token saved after registration: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 17:56:01,091 - services.api_client - INFO - Getting profile with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 17:56:01,188 - services.api_client - INFO - Profile response status: 200
+2025-09-11 17:56:01,581 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:56:05,409 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:56:05,419 - services.api_client - INFO - Getting profile with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 17:56:05,440 - services.api_client - INFO - Profile response status: 200
+2025-09-11 17:56:05,550 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:56:07,502 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:56:07,504 - services.api_client - INFO - Getting profile with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 17:56:07,525 - services.api_client - INFO - Profile response status: 200
+2025-09-11 17:56:07,634 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:56:59,612 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:57:51,714 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:58:33,717 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:58:33,720 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2025-09-11 17:58:33,721 - telegram.ext.Application - INFO - Application.stop() complete
+2025-09-11 17:58:34,890 - __main__ - INFO - Бот запускается...
+2025-09-11 17:58:35,235 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getMe "HTTP/1.1 200 OK"
+2025-09-11 17:58:35,321 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/deleteWebhook "HTTP/1.1 200 OK"
+2025-09-11 17:58:35,323 - telegram.ext.Application - INFO - Application started
+2025-09-11 17:58:42,087 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:58:42,446 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:58:47,128 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:58:47,246 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:58:49,216 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:58:49,392 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:58:51,911 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:58:52,026 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:58:52,028 - services.api_client - INFO - Login attempt for: egor@gmail.com
+2025-09-11 17:58:52,188 - services.api_client - INFO - Login response status: 400
+2025-09-11 17:58:52,189 - services.api_client - INFO - Login response: {"message":"Неверный email или пароль"}
+2025-09-11 17:58:52,189 - services.api_client - WARNING - Login failed: 400
+2025-09-11 17:58:52,295 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:58:54,481 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:58:54,587 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:58:56,567 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:58:56,675 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:58:59,191 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:58:59,379 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:59:01,897 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:59:02,037 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:59:02,039 - services.api_client - INFO - Login attempt for: egor@gmail.com
+2025-09-11 17:59:02,062 - services.api_client - INFO - Login response status: 200
+2025-09-11 17:59:02,064 - services.api_client - INFO - Login response: {"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImVnb3JAZ21haWwuY29tIiwiZXhwIjoxNzU3NjE3MTQyLCJpc3MiOiJFdmVudHNBUEkiLCJhdWQiOiJFdmVudHNBUElVc2VycyJ9._Ai2azkkBv9J1C2zhPbdK7Ajd2lHzi5gY5NQrUZJ9lQ","user":null,"requiresApproval":true}
+2025-09-11 17:59:02,064 - services.api_client - INFO - Login successful for egor@gmail.com
+2025-09-11 17:59:02,065 - handlers.conversation - INFO - Token saved: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 17:59:02,065 - services.api_client - INFO - Getting profile with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 17:59:02,091 - services.api_client - INFO - Profile response status: 200
+2025-09-11 17:59:02,202 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:59:04,495 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:59:04,498 - handlers.commands - INFO - handle_message called with text: 'Выход'
+2025-09-11 17:59:04,498 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 17:59:04,498 - handlers.commands - INFO - Logout button pressed: 'Выход'
+2025-09-11 17:59:04,498 - handlers.commands - INFO - handle_logout_direct called
+2025-09-11 17:59:04,498 - handlers.commands - INFO - Sending logout confirmation message
+2025-09-11 17:59:04,604 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:59:04,606 - handlers.commands - INFO - Set waiting_logout_confirmation flag
+2025-09-11 17:59:06,584 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:59:06,586 - handlers.commands - INFO - handle_message called with text: 'Да, выйти'
+2025-09-11 17:59:06,586 - handlers.commands - INFO - User data keys: ['action', 'auth_token', 'waiting_logout_confirmation']
+2025-09-11 17:59:06,586 - handlers.commands - INFO - Logout confirmation: 'Да, выйти'
+2025-09-11 17:59:06,586 - services.api_client - INFO - Logout attempt with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 17:59:06,647 - services.api_client - INFO - Logout response status: 200
+2025-09-11 17:59:06,648 - services.api_client - INFO - Logout response: {"message":"Successfully logged out"}
+2025-09-11 17:59:06,648 - services.api_client - INFO - Logout successful
+2025-09-11 17:59:06,851 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:59:13,526 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:59:13,887 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:59:15,615 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:59:15,730 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:59:21,622 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:59:21,998 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:59:27,613 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 17:59:27,979 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 17:59:27,981 - services.api_client - INFO - Login attempt for: deanery@university.edu
+2025-09-11 17:59:28,018 - services.api_client - INFO - Login response status: 200
+2025-09-11 17:59:28,019 - services.api_client - INFO - Login response: {"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImRlYW5lcnlAdW5pdmVyc2l0eS5lZHUiLCJleHAiOjE3NTc2MTcxNjgsImlzcyI6IkV2ZW50c0FQSSIsImF1ZCI6IkV2ZW50c0FQSVVzZXJzIn0.nlgJsrp0xWF-i54qullcwa-TFwx8fspzXCqrwYZZeig","user":null,"requiresApproval":false}
+2025-09-11 17:59:28,019 - services.api_client - INFO - Login successful for deanery@university.edu
+2025-09-11 17:59:28,019 - handlers.conversation - INFO - Token saved: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 17:59:28,019 - services.api_client - INFO - Getting profile with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 17:59:28,034 - services.api_client - INFO - Profile response status: 200
+2025-09-11 17:59:28,145 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:00:19,766 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:00:30,990 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:00:30,993 - handlers.commands - INFO - handle_message called with text: 'Пользователи'
+2025-09-11 18:00:30,993 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 18:00:30,993 - handlers.commands - INFO - Admin: users submenu
+2025-09-11 18:00:31,362 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:01:23,177 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:02:15,299 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:03:07,398 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:03:59,498 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:04:51,675 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:05:43,776 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:06:35,911 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:07:28,011 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:08:20,153 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:09:12,379 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:10:04,481 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:10:51,363 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:10:51,373 - handlers.commands - INFO - handle_message called with text: 'Просмотр всех пользователей'
+2025-09-11 18:10:51,375 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 18:10:54,987 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:10:54,990 - handlers.commands - INFO - handle_message called with text: 'Ожидают подтверждения'
+2025-09-11 18:10:54,990 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 18:10:57,077 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:10:57,079 - handlers.commands - INFO - handle_message called with text: '⬅️ Назад'
+2025-09-11 18:10:57,079 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 18:10:57,529 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:11:49,181 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:12:41,381 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:13:33,500 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:14:25,626 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:15:17,746 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:16:09,868 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:17:01,985 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:17:54,111 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:18:46,213 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:19:38,305 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:20:30,481 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:21:22,596 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:22:14,722 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:23:06,846 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:23:58,942 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:24:51,036 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:25:43,153 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:26:35,252 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:27:27,344 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:28:19,441 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:29:11,604 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:29:19,480 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:29:19,485 - handlers.commands - INFO - handle_message called with text: 'Пользователи'
+2025-09-11 18:29:19,486 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 18:29:19,486 - handlers.commands - INFO - Admin: users submenu
+2025-09-11 18:29:19,938 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:30:11,567 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:31:03,641 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:31:55,733 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:32:47,827 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:33:39,924 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:34:32,016 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:35:24,109 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:35:48,916 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:35:48,918 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2025-09-11 18:35:48,918 - telegram.ext.Application - INFO - Application.stop() complete
+2025-09-11 18:37:51,631 - __main__ - INFO - Бот запускается...
+2025-09-11 18:37:52,002 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getMe "HTTP/1.1 200 OK"
+2025-09-11 18:37:52,092 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/deleteWebhook "HTTP/1.1 200 OK"
+2025-09-11 18:37:52,093 - telegram.ext.Application - INFO - Application started
+2025-09-11 18:38:01,900 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:38:02,310 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:38:03,991 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:38:04,117 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:38:15,497 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:38:15,856 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:38:17,586 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:38:17,696 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:38:19,677 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:38:19,788 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:38:21,766 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:38:21,873 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:38:25,736 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:38:25,868 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:38:29,167 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:38:29,324 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:38:29,326 - services.api_client - INFO - Login attempt for: deanery@university.edu
+2025-09-11 18:38:29,474 - services.api_client - INFO - Login response status: 200
+2025-09-11 18:38:29,474 - services.api_client - INFO - Login response: {"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImRlYW5lcnlAdW5pdmVyc2l0eS5lZHUiLCJleHAiOjE3NTc2MTk1MDksImlzcyI6IkV2ZW50c0FQSSIsImF1ZCI6IkV2ZW50c0FQSVVzZXJzIn0.jfIQs4v0EUXbiQVVYAhuzMaQJPVpEPbvAzOCLqsCqX8","user":null,"requiresApproval":false}
+2025-09-11 18:38:29,474 - services.api_client - INFO - Login successful for deanery@university.edu
+2025-09-11 18:38:29,474 - handlers.conversation - INFO - Token saved: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 18:38:29,474 - services.api_client - INFO - Getting profile with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 18:38:29,496 - services.api_client - INFO - Profile response status: 200
+2025-09-11 18:38:29,702 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:38:31,585 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:38:31,587 - handlers.commands - INFO - handle_message called with text: 'Пользователи'
+2025-09-11 18:38:31,587 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 18:38:31,588 - handlers.commands - INFO - Admin: users submenu
+2025-09-11 18:38:31,710 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:38:33,672 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:38:33,674 - handlers.commands - INFO - handle_message called with text: 'Просмотр всех пользователей'
+2025-09-11 18:38:33,674 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 18:38:33,674 - handlers.commands - INFO - Admin: list all users
+2025-09-11 18:38:33,805 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:38:33,833 - services.api_client - INFO - Users list status: 200
+2025-09-11 18:38:34,007 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:38:41,524 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:38:41,526 - handlers.commands - INFO - handle_message called with text: 'Ожидают подтверждения'
+2025-09-11 18:38:41,526 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 18:38:41,526 - handlers.commands - INFO - Admin: list pending users
+2025-09-11 18:38:41,967 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:38:41,991 - services.api_client - INFO - Pending users status: 200
+2025-09-11 18:38:42,210 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:38:47,261 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:38:47,606 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/answerCallbackQuery "HTTP/1.1 200 OK"
+2025-09-11 18:38:47,607 - handlers.commands - INFO - Callback query received: user_5afcd534-7c97-4522-a900-254fe89fc170
+2025-09-11 18:38:47,652 - services.api_client - INFO - Pending users status: 200
+2025-09-11 18:38:47,752 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/editMessageText "HTTP/1.1 200 OK"
+2025-09-11 18:38:49,356 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:38:49,451 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/answerCallbackQuery "HTTP/1.1 200 OK"
+2025-09-11 18:38:49,453 - handlers.commands - INFO - Callback query received: approve_5afcd534-7c97-4522-a900-254fe89fc170
+2025-09-11 18:38:49,555 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/editMessageText "HTTP/1.1 200 OK"
+2025-09-11 18:38:49,619 - services.api_client - INFO - Approve user status: 200
+2025-09-11 18:38:49,722 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/editMessageText "HTTP/1.1 200 OK"
+2025-09-11 18:38:51,544 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:38:51,546 - handlers.commands - INFO - handle_message called with text: 'Просмотр всех пользователей'
+2025-09-11 18:38:51,546 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 18:38:51,546 - handlers.commands - INFO - Admin: list all users
+2025-09-11 18:38:51,679 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:38:51,702 - services.api_client - INFO - Users list status: 200
+2025-09-11 18:38:51,818 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:39:24,314 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:39:24,704 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:39:28,243 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:39:28,363 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:39:30,334 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:39:30,453 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:39:42,704 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:39:43,099 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:39:53,876 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:39:54,235 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:40:04,383 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:40:04,392 - services.api_client - INFO - Registration attempt: {'name': 'Коротков Глеб Дмитриевич', 'email': 'Korotkov@gmail.com', 'password': 'Sosu123', 'role': 'Student', 'telegramId': '1911984715'}
+2025-09-11 18:40:04,448 - services.api_client - INFO - Register response status: 200
+2025-09-11 18:40:04,448 - services.api_client - INFO - Register response: {"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Iktvcm90a292QGdtYWlsLmNvbSIsImV4cCI6MTc1NzYxOTYwNCwiaXNzIjoiRXZlbnRzQVBJIiwiYXVkIjoiRXZlbnRzQVBJVXNlcnMifQ.tz67k6TDpYQAOAtNxRUkZbgo42WW1RlxxBiaaNDTT1M","user":null,"requiresApproval":true}
+2025-09-11 18:40:04,448 - handlers.conversation - INFO - Token saved after registration: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 18:40:04,448 - services.api_client - INFO - Getting profile with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 18:40:04,477 - services.api_client - INFO - Profile response status: 200
+2025-09-11 18:40:04,912 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:40:26,702 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:40:26,706 - services.api_client - INFO - Getting profile with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 18:40:26,754 - services.api_client - INFO - Profile response status: 200
+2025-09-11 18:40:27,292 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:40:30,409 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:40:30,412 - handlers.commands - INFO - handle_message called with text: 'Пользователи'
+2025-09-11 18:40:30,412 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 18:40:30,412 - handlers.commands - INFO - Admin: users submenu
+2025-09-11 18:40:30,521 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:40:32,499 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:40:32,501 - handlers.commands - INFO - handle_message called with text: 'Просмотр всех пользователей'
+2025-09-11 18:40:32,501 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 18:40:32,501 - handlers.commands - INFO - Admin: list all users
+2025-09-11 18:40:32,609 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:40:32,642 - services.api_client - INFO - Users list status: 200
+2025-09-11 18:40:32,758 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:40:34,588 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:40:34,590 - handlers.commands - INFO - handle_message called with text: 'Ожидают подтверждения'
+2025-09-11 18:40:34,590 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 18:40:34,590 - handlers.commands - INFO - Admin: list pending users
+2025-09-11 18:40:34,696 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:40:34,720 - services.api_client - INFO - Pending users status: 200
+2025-09-11 18:40:34,834 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:40:55,338 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:40:55,786 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/answerCallbackQuery "HTTP/1.1 200 OK"
+2025-09-11 18:40:55,787 - handlers.commands - INFO - Callback query received: user_fdf13e52-4ac2-429e-8b45-711e59e85b35
+2025-09-11 18:40:55,831 - services.api_client - INFO - Pending users status: 200
+2025-09-11 18:40:56,025 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/editMessageText "HTTP/1.1 200 OK"
+2025-09-11 18:41:08,089 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:41:08,553 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/answerCallbackQuery "HTTP/1.1 200 OK"
+2025-09-11 18:41:08,554 - handlers.commands - INFO - Callback query received: approve_fdf13e52-4ac2-429e-8b45-711e59e85b35
+2025-09-11 18:41:08,785 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/editMessageText "HTTP/1.1 200 OK"
+2025-09-11 18:41:08,824 - services.api_client - INFO - Approve user status: 200
+2025-09-11 18:41:09,082 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/editMessageText "HTTP/1.1 200 OK"
+2025-09-11 18:41:22,155 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:41:22,163 - handlers.commands - INFO - handle_message called with text: 'Помощь'
+2025-09-11 18:41:22,163 - handlers.commands - INFO - User data keys: ['auth_token']
+2025-09-11 18:41:22,163 - handlers.commands - INFO - Help button pressed: 'Помощь'
+2025-09-11 18:41:22,522 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:41:27,356 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:41:27,357 - handlers.commands - INFO - handle_message called with text: 'Выход'
+2025-09-11 18:41:27,357 - handlers.commands - INFO - User data keys: ['auth_token']
+2025-09-11 18:41:27,357 - handlers.commands - INFO - Logout button pressed: 'Выход'
+2025-09-11 18:41:27,357 - handlers.commands - INFO - handle_logout_direct called
+2025-09-11 18:41:27,357 - handlers.commands - INFO - Sending logout confirmation message
+2025-09-11 18:41:27,467 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:41:27,468 - handlers.commands - INFO - Set waiting_logout_confirmation flag
+2025-09-11 18:41:29,750 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:41:29,751 - handlers.commands - INFO - handle_message called with text: 'Нет, остаться'
+2025-09-11 18:41:29,752 - handlers.commands - INFO - User data keys: ['auth_token', 'waiting_logout_confirmation']
+2025-09-11 18:41:29,752 - handlers.commands - INFO - Logout confirmation: 'Нет, остаться'
+2025-09-11 18:41:29,752 - services.api_client - INFO - Getting profile with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 18:41:29,787 - services.api_client - INFO - Profile response status: 200
+2025-09-11 18:41:29,906 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:41:31,838 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:41:31,840 - handlers.commands - INFO - handle_message called with text: 'Просмотр всех пользователей'
+2025-09-11 18:41:31,840 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 18:41:31,840 - handlers.commands - INFO - Admin: list all users
+2025-09-11 18:41:31,948 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:41:31,972 - services.api_client - INFO - Users list status: 200
+2025-09-11 18:41:32,101 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:41:35,205 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:41:35,207 - handlers.commands - INFO - handle_message called with text: 'Доступные мероприятия'
+2025-09-11 18:41:35,207 - handlers.commands - INFO - User data keys: ['auth_token']
+2025-09-11 18:41:35,207 - handlers.commands - INFO - Available events button pressed: 'Доступные мероприятия'
+2025-09-11 18:41:35,405 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:41:35,406 - services.api_client - INFO - Getting available events with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 18:41:35,461 - services.api_client - INFO - Available events response status: 200
+2025-09-11 18:41:35,462 - services.api_client - INFO - Retrieved 4 available events
+2025-09-11 18:41:35,462 - services.message_service - WARNING - Error parsing event date '2025-11-09T20:04:35.68+00:00': Invalid isoformat string: '2025-11-09T20:04:35.68+00:00'
+2025-09-11 18:41:35,462 - services.message_service - WARNING - Error parsing deadline date '2025-11-09T20:04:35.68+00:00': Invalid isoformat string: '2025-11-09T20:04:35.68+00:00'
+2025-09-11 18:41:35,663 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:41:49,119 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:41:49,482 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/answerCallbackQuery "HTTP/1.1 200 OK"
+2025-09-11 18:41:49,483 - handlers.commands - INFO - Callback query received: register_552cb688-559c-46be-8e13-224ff8d72f55
+2025-09-11 18:41:49,589 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/editMessageText "HTTP/1.1 200 OK"
+2025-09-11 18:41:49,590 - services.api_client - INFO - Registering for event 552cb688-559c-46be-8e13-224ff8d72f55 with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 18:41:49,644 - services.api_client - INFO - Event registration response status: 200
+2025-09-11 18:41:49,644 - services.api_client - INFO - Event registration response: {"message":"Успешная регистрация на событие"}
+2025-09-11 18:41:49,644 - services.api_client - INFO - Successfully registered for event 552cb688-559c-46be-8e13-224ff8d72f55
+2025-09-11 18:41:49,753 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/editMessageText "HTTP/1.1 200 OK"
+2025-09-11 18:41:51,466 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:41:51,468 - handlers.commands - INFO - handle_message called with text: '⬅️ Назад'
+2025-09-11 18:41:51,469 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 18:41:51,579 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:41:53,873 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:41:53,874 - handlers.commands - INFO - handle_message called with text: 'Мой профиль'
+2025-09-11 18:41:53,874 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 18:41:53,874 - handlers.commands - INFO - Profile button pressed: 'Мой профиль'
+2025-09-11 18:41:53,874 - services.api_client - INFO - Getting profile with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 18:41:53,893 - services.api_client - INFO - Profile response status: 200
+2025-09-11 18:41:54,031 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:41:55,965 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:41:55,966 - handlers.commands - INFO - handle_message called with text: 'Мой профиль'
+2025-09-11 18:41:55,967 - handlers.commands - INFO - User data keys: ['auth_token']
+2025-09-11 18:41:55,967 - handlers.commands - INFO - Profile button pressed: 'Мой профиль'
+2025-09-11 18:41:55,967 - services.api_client - INFO - Getting profile with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 18:41:55,988 - services.api_client - INFO - Profile response status: 200
+2025-09-11 18:41:56,106 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:41:58,056 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:41:58,058 - handlers.commands - INFO - handle_message called with text: 'Помощь'
+2025-09-11 18:41:58,058 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 18:41:58,058 - handlers.commands - INFO - Help button pressed: 'Помощь'
+2025-09-11 18:41:58,205 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:41:58,208 - handlers.commands - INFO - handle_message called with text: 'Мои записи'
+2025-09-11 18:41:58,208 - handlers.commands - INFO - User data keys: ['auth_token']
+2025-09-11 18:41:58,209 - handlers.commands - INFO - Registered events button pressed: 'Мои записи'
+2025-09-11 18:41:58,324 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:41:58,327 - services.api_client - INFO - Getting registered events with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 18:41:58,363 - services.api_client - INFO - Registered events response status: 200
+2025-09-11 18:41:58,363 - services.api_client - INFO - Retrieved 1 registered events
+2025-09-11 18:41:58,488 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:42:09,689 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:42:09,692 - handlers.commands - INFO - handle_message called with text: 'Доступные мероприятия'
+2025-09-11 18:42:09,693 - handlers.commands - INFO - User data keys: ['auth_token']
+2025-09-11 18:42:09,693 - handlers.commands - INFO - Available events button pressed: 'Доступные мероприятия'
+2025-09-11 18:42:10,048 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:42:10,049 - services.api_client - INFO - Getting available events with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 18:42:10,073 - services.api_client - INFO - Available events response status: 200
+2025-09-11 18:42:10,073 - services.api_client - INFO - Retrieved 3 available events
+2025-09-11 18:42:10,073 - services.message_service - WARNING - Error parsing event date '2025-11-09T20:04:35.68+00:00': Invalid isoformat string: '2025-11-09T20:04:35.68+00:00'
+2025-09-11 18:42:10,073 - services.message_service - WARNING - Error parsing deadline date '2025-11-09T20:04:35.68+00:00': Invalid isoformat string: '2025-11-09T20:04:35.68+00:00'
+2025-09-11 18:42:10,193 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:42:12,001 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:42:12,004 - handlers.commands - INFO - handle_message called with text: 'Мой профиль'
+2025-09-11 18:42:12,004 - handlers.commands - INFO - User data keys: ['action', 'auth_token']
+2025-09-11 18:42:12,004 - handlers.commands - INFO - Profile button pressed: 'Мой профиль'
+2025-09-11 18:42:12,004 - services.api_client - INFO - Getting profile with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 18:42:12,021 - services.api_client - INFO - Profile response status: 200
+2025-09-11 18:42:12,134 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:42:14,090 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:42:14,182 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/answerCallbackQuery "HTTP/1.1 200 OK"
+2025-09-11 18:42:14,183 - handlers.commands - INFO - Callback query received: register_7ac0edc5-4391-4a92-beda-fe3fee562d12
+2025-09-11 18:42:14,291 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/editMessageText "HTTP/1.1 200 OK"
+2025-09-11 18:42:14,292 - services.api_client - INFO - Registering for event 7ac0edc5-4391-4a92-beda-fe3fee562d12 with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 18:42:14,315 - services.api_client - INFO - Event registration response status: 200
+2025-09-11 18:42:14,316 - services.api_client - INFO - Event registration response: {"message":"Успешная регистрация на событие"}
+2025-09-11 18:42:14,316 - services.api_client - INFO - Successfully registered for event 7ac0edc5-4391-4a92-beda-fe3fee562d12
+2025-09-11 18:42:14,416 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/editMessageText "HTTP/1.1 200 OK"
+2025-09-11 18:42:22,266 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:42:22,269 - handlers.commands - INFO - handle_message called with text: 'Мои записи'
+2025-09-11 18:42:22,269 - handlers.commands - INFO - User data keys: ['auth_token']
+2025-09-11 18:42:22,269 - handlers.commands - INFO - Registered events button pressed: 'Мои записи'
+2025-09-11 18:42:22,675 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:42:22,676 - services.api_client - INFO - Getting registered events with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 18:42:22,720 - services.api_client - INFO - Registered events response status: 200
+2025-09-11 18:42:22,721 - services.api_client - INFO - Retrieved 2 registered events
+2025-09-11 18:42:22,865 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:42:24,356 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:42:24,455 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/answerCallbackQuery "HTTP/1.1 200 OK"
+2025-09-11 18:42:24,456 - handlers.commands - INFO - Callback query received: cancel_552cb688-559c-46be-8e13-224ff8d72f55
+2025-09-11 18:42:24,585 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/editMessageText "HTTP/1.1 200 OK"
+2025-09-11 18:42:24,586 - services.api_client - INFO - Canceling registration for event 552cb688-559c-46be-8e13-224ff8d72f55 with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 18:42:24,629 - services.api_client - INFO - Cancel registration response status: 200
+2025-09-11 18:42:24,629 - services.api_client - INFO - Cancel registration response: {"message":"Регистрация отменена"}
+2025-09-11 18:42:24,629 - services.api_client - INFO - Successfully canceled registration for event 552cb688-559c-46be-8e13-224ff8d72f55
+2025-09-11 18:42:24,797 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/editMessageText "HTTP/1.1 200 OK"
+2025-09-11 18:42:26,445 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:42:26,446 - handlers.commands - INFO - handle_message called with text: 'Мои записи'
+2025-09-11 18:42:26,446 - handlers.commands - INFO - User data keys: ['auth_token']
+2025-09-11 18:42:26,447 - handlers.commands - INFO - Registered events button pressed: 'Мои записи'
+2025-09-11 18:42:26,553 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:42:26,555 - services.api_client - INFO - Getting registered events with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 18:42:26,572 - services.api_client - INFO - Registered events response status: 200
+2025-09-11 18:42:26,572 - services.api_client - INFO - Retrieved 1 registered events
+2025-09-11 18:42:26,685 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/sendMessage "HTTP/1.1 200 OK"
+2025-09-11 18:42:28,538 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:42:28,668 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/answerCallbackQuery "HTTP/1.1 200 OK"
+2025-09-11 18:42:28,668 - handlers.commands - INFO - Callback query received: cancel_7ac0edc5-4391-4a92-beda-fe3fee562d12
+2025-09-11 18:42:28,771 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/editMessageText "HTTP/1.1 200 OK"
+2025-09-11 18:42:28,772 - services.api_client - INFO - Canceling registration for event 7ac0edc5-4391-4a92-beda-fe3fee562d12 with token: eyJhbGciOiJIUzI1NiIs...
+2025-09-11 18:42:28,792 - services.api_client - INFO - Cancel registration response status: 200
+2025-09-11 18:42:28,792 - services.api_client - INFO - Cancel registration response: {"message":"Регистрация отменена"}
+2025-09-11 18:42:28,792 - services.api_client - INFO - Successfully canceled registration for event 7ac0edc5-4391-4a92-beda-fe3fee562d12
+2025-09-11 18:42:28,895 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/editMessageText "HTTP/1.1 200 OK"
+2025-09-11 18:43:20,633 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:44:12,731 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:45:04,825 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:45:56,924 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:46:49,022 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"
+2025-09-11 18:47:41,120 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot7671373437:AAGJdLKEg2uEHWTqECHgkhAmAkzSQnw8G-c/getUpdates "HTTP/1.1 200 OK"

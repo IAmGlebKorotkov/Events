@@ -67,12 +67,13 @@ class AuthHandlers:
     async def show_user_status(update: Update, profile: dict):
         try:
             is_approved = profile.get('isApproved', False)
-            role = profile.get('role', '').lower()
+            role = profile.get('role', '')
+            role_lower = role.lower()
             name = profile.get('name', 'Пользователь')
             email = profile.get('email', '')
 
             if is_approved:
-                if role == 'student':
+                if role_lower == 'student':
                     message = (
                         f'🎓 Добро пожаловать, {name}!\n\n'
                         f'• Имя: {name}\n• Email: {email}\n• Роль: Студент\n'
@@ -80,7 +81,7 @@ class AuthHandlers:
                     )
                     keyboard = MessageService.get_main_keyboard(role)
 
-                elif role == 'manager':
+                elif role_lower == 'manager':
                     company_name = profile.get('companyName', 'Не указана')
                     message = (
                         f'💼 Добро пожаловать, {name}!\n\n'
@@ -91,18 +92,27 @@ class AuthHandlers:
                     keyboard = MessageService.get_main_keyboard(role)
 
                 else:
-                    message = f'Добро пожаловать, {name}!'
-                    keyboard = [['/start']]
+                    # Assume admin/decanat role
+                    if role_lower in ['admin', 'dean', 'decanat', 'деканат', 'deanery']:
+                        message = (
+                            f'🛡️ Добро пожаловать, {name}!\n\n'
+                            f'• Имя: {name}\n• Email: {email}\n• Роль: Деканат/Админ\n'
+                            f'• Статус: ✅ Подтвержден\n\nУправляйте компаниями и пользователями.'
+                        )
+                        keyboard = MessageService.get_main_keyboard(role)
+                    else:
+                        message = f'Добро пожаловать, {name}!'
+                        keyboard = MessageService.get_start_keyboard()
 
             else:
-                if role == 'student':
+                if role_lower == 'student':
                     message = (
                         f'👋 Привет, {name}!\n\n'
                         f'• Имя: {name}\n• Email: {email}\n• Роль: Студент\n'
                         f'• Статус: ⏳ Ожидает подтверждения\n\n'
                         f'Ваша заявка отправлена на модерацию деканату.'
                     )
-                elif role == 'manager':
+                elif role_lower == 'manager':
                     message = (
                         f'👋 Привет, {name}!\n\n'
                         f'• Имя: {name}\n• Email: {email}\n• Роль: Менеджер\n'
@@ -110,9 +120,17 @@ class AuthHandlers:
                         f'Ваша заявка отправлена на модерацию.'
                     )
                 else:
-                    message = f'Привет, {name}! Ваша заявка на рассмотрении.'
+                    if role_lower in ['admin', 'dean', 'decanat', 'деканат', 'deanery']:
+                        message = (
+                            f'👋 Привет, {name}!\n\n'
+                            f'• Имя: {name}\n• Email: {email}\n• Роль: Деканат/Админ\n'
+                            f'• Статус: ⏳ Ожидает подтверждения\n\n'
+                            f'Ваша заявка отправлена на модерацию.'
+                        )
+                    else:
+                        message = f'Привет, {name}! Ваша заявка на рассмотрении.'
 
-                keyboard = MessageService.get_start_keyboard()
+                keyboard = MessageService.get_unapproved_keyboard()
 
             await MessageService.send_with_retry(
                 update,

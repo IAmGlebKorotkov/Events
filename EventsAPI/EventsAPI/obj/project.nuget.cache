@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "W/sIgXp7eYc=",
+  "dgSpecHash": "p8UxJNH6O8o=",
   "success": true,
-  "projectFilePath": "/Users/glebkorotkov/Documents/GitHub/Events/EventsAPI/EventsAPI/EventsAPI.csproj",
+  "projectFilePath": "/Users/glebkorotkov/Documents/GitHub/Events2/EventsAPI/EventsAPI/EventsAPI.csproj",
   "expectedPackageFiles": [
     "/Users/glebkorotkov/.nuget/packages/humanizer.core/2.14.1/humanizer.core.2.14.1.nupkg.sha512",
     "/Users/glebkorotkov/.nuget/packages/microsoft.aspnetcore.authentication.jwtbearer/8.0.8/microsoft.aspnetcore.authentication.jwtbearer.8.0.8.nupkg.sha512",

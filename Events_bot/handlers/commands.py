@@ -89,6 +89,238 @@ class CommandHandlers:
                 await CommandHandlers.show_help(update, context)
                 return None
 
+            # Admin main menu
+            if text == 'Компании':
+                logger.info("Admin: companies submenu")
+                await MessageService.send_with_retry(
+                    update,
+                    '🏢 Раздел компании',
+                    reply_markup=MessageService.get_admin_companies_keyboard()
+                )
+                return None
+
+            if text == 'Создать компанию':
+                logger.info("Admin: create company flow start")
+                context.user_data['create_company'] = {'step': 'name'}
+                await MessageService.send_with_retry(
+                    update,
+                    '🆕 Введите название новой компании:',
+                    reply_markup=MessageService.get_cancel_keyboard()
+                )
+                return None
+
+            if context.user_data.get('create_company'):
+                flow = context.user_data['create_company']
+                if flow.get('step') == 'name':
+                    company_name = text.strip()
+                    if not company_name:
+                        await MessageService.send_with_retry(update, '⚠️ Название не может быть пустым. Введите еще раз:')
+                        return None
+
+                    if 'auth_token' not in context.user_data:
+                        await MessageService.send_with_retry(
+                            update,
+                            '❌ Вы не авторизованы. Используйте /start для входа.',
+                            reply_markup=MessageService.get_start_keyboard()
+                        )
+                        context.user_data.pop('create_company', None)
+                        return None
+
+                    token = context.user_data['auth_token']
+                    await MessageService.send_with_retry(update, '🔄 Создаем компанию...')
+                    result = await APIClient.create_company(token, company_name)
+
+                    if result['success']:
+                        await MessageService.send_with_retry(
+                            update,
+                            '✅ Компания создана!',
+                            reply_markup=MessageService.get_admin_companies_keyboard()
+                        )
+                    else:
+                        error_msg = result.get('error', 'Неизвестная ошибка')
+                        details = result.get('details', '')
+                        text_err = f'❌ {error_msg}'
+                        if details:
+                            text_err += f"\nДетали: {details}"
+                        await MessageService.send_with_retry(
+                            update,
+                            text_err,
+                            reply_markup=MessageService.get_admin_companies_keyboard()
+                        )
+
+                    context.user_data.pop('create_company', None)
+                    return None
+
+            if text == 'Просмотр компаний':
+                logger.info("Admin: list companies")
+                if 'auth_token' not in context.user_data:
+                    await MessageService.send_with_retry(
+                        update,
+                        '❌ Вы не авторизованы. Используйте /start для входа.',
+                        reply_markup=MessageService.get_start_keyboard()
+                    )
+                    return None
+
+                token = context.user_data['auth_token']
+                await MessageService.send_with_retry(update, '🔄 Загружаем список компаний...')
+                companies_result = await APIClient.get_companies(token)
+
+                if companies_result['success']:
+                    companies = companies_result['companies']
+                    formatted, keyboard = MessageService.format_companies_list(companies)
+                    await MessageService.send_with_retry(
+                        update,
+                        formatted,
+                        parse_mode='Markdown',
+                        reply_markup=keyboard
+                    )
+                else:
+                    error_msg = companies_result.get('error', 'Неизвестная ошибка')
+                    details = companies_result.get('details', '')
+                    text_err = f'❌ {error_msg}'
+                    if details:
+                        text_err += f"\nДетали: {details}"
+                    await MessageService.send_with_retry(
+                        update,
+                        text_err,
+                        reply_markup=MessageService.get_admin_companies_keyboard()
+                    )
+                return None
+
+            if text == 'Просмотр всех событий':
+                logger.info("Admin: prompt all events paging")
+                context.user_data['all_events'] = {'step': 'await_paging'}
+                await MessageService.send_with_retry(
+                    update,
+                    'Введите два числа: количество на странице и номер страницы (например: 10 1)',
+                    reply_markup=MessageService.prompt_all_events_paging()
+                )
+                return None
+
+            if context.user_data.get('all_events'):
+                flow = context.user_data['all_events']
+                if flow.get('step') == 'await_paging':
+                    parts = text.replace(',', ' ').split()
+                    if len(parts) != 2 or not all(part.isdigit() for part in parts):
+                        await MessageService.send_with_retry(
+                            update,
+                            '⚠️ Формат: два числа. Пример: 10 1. Введите еще раз:',
+                            reply_markup=MessageService.prompt_all_events_paging()
+                        )
+                        return None
+
+                    page_size = int(parts[0])
+                    page_number = int(parts[1])
+                    page_size = max(1, min(page_size, 50))
+                    page_number = max(1, page_number)
+
+                    if 'auth_token' not in context.user_data:
+                        await MessageService.send_with_retry(
+                            update,
+                            '❌ Вы не авторизованы. Используйте /start для входа.',
+                            reply_markup=MessageService.get_start_keyboard()
+                        )
+                        context.user_data.pop('all_events', None)
+                        return None
+
+                    token = context.user_data['auth_token']
+                    await MessageService.send_with_retry(update, '🔄 Загружаем события...')
+                    result = await APIClient.get_all_events_with_participants(token, page_number, page_size)
+
+                    if result['success']:
+                        formatted, keyboard = MessageService.format_all_events_with_participants(result['data'])
+                        await MessageService.send_with_retry(
+                            update,
+                            formatted,
+                            parse_mode='Markdown',
+                            reply_markup=keyboard
+                        )
+                    else:
+                        error_msg = result.get('error', 'Неизвестная ошибка')
+                        details = result.get('details', '')
+                        text_err = f'❌ {error_msg}'
+                        if details:
+                            text_err += f"\nДетали: {details}"
+                        await MessageService.send_with_retry(
+                            update,
+                            text_err,
+                            reply_markup=MessageService.get_admin_companies_keyboard()
+                        )
+
+                    context.user_data.pop('all_events', None)
+                    return None
+
+            if text == 'Пользователи':
+                logger.info("Admin: users submenu")
+                await MessageService.send_with_retry(
+                    update,
+                    '👥 Раздел пользователи',
+                    reply_markup=MessageService.get_admin_users_keyboard()
+                )
+                return None
+
+            if text == 'Просмотр всех пользователей':
+                logger.info("Admin: list all users")
+                if 'auth_token' not in context.user_data:
+                    await MessageService.send_with_retry(
+                        update,
+                        '❌ Вы не авторизованы. Используйте /start для входа.',
+                        reply_markup=MessageService.get_start_keyboard()
+                    )
+                    return None
+
+                token = context.user_data['auth_token']
+                await MessageService.send_with_retry(update, '🔄 Загружаем пользователей...')
+                result = await APIClient.get_users(token)
+                if result['success']:
+                    users = result['users']
+                    formatted, keyboard = MessageService.format_users_list(users)
+                    await MessageService.send_with_retry(update, formatted, parse_mode='Markdown', reply_markup=keyboard)
+                else:
+                    error_msg = result.get('error', 'Неизвестная ошибка')
+                    details = result.get('details', '')
+                    text_err = f'❌ {error_msg}'
+                    if details:
+                        text_err += f"\nДетали: {details}"
+                    await MessageService.send_with_retry(update, text_err, reply_markup=MessageService.get_admin_users_keyboard())
+                return None
+
+            if text == 'Ожидают подтверждения':
+                logger.info("Admin: list pending users")
+                if 'auth_token' not in context.user_data:
+                    await MessageService.send_with_retry(
+                        update,
+                        '❌ Вы не авторизованы. Используйте /start для входа.',
+                        reply_markup=MessageService.get_start_keyboard()
+                    )
+                    return None
+
+                token = context.user_data['auth_token']
+                await MessageService.send_with_retry(update, '🔄 Загружаем ожидающих подтверждения...')
+                result = await APIClient.get_pending_users(token)
+                if result['success']:
+                    users = result['users']
+                    formatted, keyboard = MessageService.format_pending_users(users)
+                    await MessageService.send_with_retry(update, formatted, parse_mode='Markdown', reply_markup=keyboard)
+                else:
+                    error_msg = result.get('error', 'Неизвестная ошибка')
+                    details = result.get('details', '')
+                    text_err = f'❌ {error_msg}'
+                    if details:
+                        text_err += f"\nДетали: {details}"
+                    await MessageService.send_with_retry(update, text_err, reply_markup=MessageService.get_admin_users_keyboard())
+                return None
+
+            # Admin submenus navigation back
+            if text == '⬅️ Назад':
+                role = 'admin'
+                await MessageService.send_with_retry(
+                    update,
+                    'Возврат в главное меню администратора',
+                    reply_markup=MessageService.get_main_keyboard(role)
+                )
+                return None
+
             if text == 'Мои мероприятия':
                 logger.info(f"Manager events button pressed: '{text}'")
                 await CommandHandlers.show_manager_events(update, context)
@@ -593,6 +825,22 @@ class CommandHandlers:
                 event_id = callback_data.replace('manager_event_', '')
                 await CommandHandlers.show_manager_event_detail_callback(query, context, event_id)
             
+            elif callback_data.startswith('company_'):
+                company_id = callback_data.replace('company_', '')
+                await CommandHandlers.show_company_detail_callback(query, context, company_id)
+            
+            elif callback_data.startswith('user_'):
+                user_id = callback_data.replace('user_', '')
+                await CommandHandlers.show_user_detail_callback(query, context, user_id)
+            
+            elif callback_data.startswith('approve_'):
+                user_id = callback_data.replace('approve_', '')
+                await CommandHandlers.approve_user_callback(query, context, user_id)
+            
+            elif callback_data.startswith('reject_'):
+                user_id = callback_data.replace('reject_', '')
+                await CommandHandlers.reject_user_callback(query, context, user_id)
+            
             elif callback_data.startswith('edit_event_'):
                 event_id = callback_data.replace('edit_event_', '')
                 await CommandHandlers.start_edit_event_callback(query, context, event_id)
@@ -923,3 +1171,98 @@ class CommandHandlers:
                 '⚠️ Ошибка при удалении мероприятия.',
                 reply_markup=None
             )
+
+    @staticmethod
+    async def show_company_detail_callback(query, context: ContextTypes.DEFAULT_TYPE, company_id: str):
+        try:
+            token = context.user_data['auth_token']
+
+            await query.edit_message_text(
+                '🔄 Загружаем информацию о компании...',
+                reply_markup=None
+            )
+            result = await APIClient.get_company_detail(token, company_id)
+
+            if result['success']:
+                company = result['company']
+                formatted = MessageService.format_company_detail(company)
+                await query.edit_message_text(
+                    formatted,
+                    parse_mode='Markdown',
+                    reply_markup=None
+                )
+            else:
+                error_msg = result.get('error', 'Неизвестная ошибка')
+                details = result.get('details', '')
+                text_err = f'❌ {error_msg}'
+                if details:
+                    text_err += f"\nДетали: {details}"
+                await query.edit_message_text(
+                    text_err,
+                    reply_markup=None
+                )
+
+        except Exception as e:
+            logger.error(f"Error in show_company_detail_callback: {e}")
+            await query.edit_message_text(
+                '⚠️ Ошибка при получении информации о компании.',
+                reply_markup=None
+            )
+
+    @staticmethod
+    async def show_user_detail_callback(query, context: ContextTypes.DEFAULT_TYPE, user_id: str):
+        try:
+            token = context.user_data['auth_token']
+            # Reuse get_users and pick by id (API did not specify a single-user endpoint)
+            result = await APIClient.get_pending_users(token)
+            if not result['success']:
+                await query.edit_message_text('❌ Не удалось получить пользователя.', reply_markup=None)
+                return
+            users = result.get('users', [])
+            user = next((u for u in users if u.get('id') == user_id), None)
+            if not user:
+                await query.edit_message_text('❌ Пользователь не найден среди ожидающих.', reply_markup=None)
+                return
+            formatted, keyboard = MessageService.format_user_detail(user)
+            await query.edit_message_text(formatted, parse_mode='Markdown', reply_markup=keyboard)
+        except Exception as e:
+            logger.error(f"Error in show_user_detail_callback: {e}")
+            await query.edit_message_text('⚠️ Ошибка при получении пользователя.', reply_markup=None)
+
+    @staticmethod
+    async def approve_user_callback(query, context: ContextTypes.DEFAULT_TYPE, user_id: str):
+        try:
+            token = context.user_data['auth_token']
+            await query.edit_message_text('🔄 Подтверждаем пользователя...', reply_markup=None)
+            result = await APIClient.approve_user(token, user_id)
+            if result['success']:
+                await query.edit_message_text('✅ Пользователь подтвержден.', reply_markup=None)
+            else:
+                error_msg = result.get('error', 'Неизвестная ошибка')
+                details = result.get('details', '')
+                text_err = f'❌ {error_msg}'
+                if details:
+                    text_err += f"\nДетали: {details}"
+                await query.edit_message_text(text_err, reply_markup=None)
+        except Exception as e:
+            logger.error(f"Error in approve_user_callback: {e}")
+            await query.edit_message_text('⚠️ Ошибка при подтверждении пользователя.', reply_markup=None)
+
+    @staticmethod
+    async def reject_user_callback(query, context: ContextTypes.DEFAULT_TYPE, user_id: str):
+        try:
+            token = context.user_data['auth_token']
+            await query.edit_message_text('🔄 Отклоняем пользователя...', reply_markup=None)
+            result = await APIClient.reject_user(token, user_id)
+            if result['success']:
+                await query.edit_message_text('❌ Пользователь отклонен.', reply_markup=None)
+            else:
+                error_msg = result.get('error', 'Неизвестная ошибка')
+                details = result.get('details', '')
+                text_err = f'❌ {error_msg}'
+                if details:
+                    text_err += f"\nДетали: {details}"
+                await query.edit_message_text(text_err, reply_markup=None)
+        except Exception as e:
+            logger.error(f"Error in reject_user_callback: {e}")
+            await query.edit_message_text('⚠️ Ошибка при отклонении пользователя.', reply_markup=None)

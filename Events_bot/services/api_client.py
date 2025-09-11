@@ -39,6 +39,9 @@ class APIClient:
                 "role": user_data['role'],
                 "telegramId": user_data['telegram_id']
             }
+            # If Manager, pass company name when provided
+            if str(user_data.get('role', '')).lower() == 'manager' and user_data.get('companyName'):
+                payload["companyName"] = user_data['companyName']
 
             logger.info(f"Registration attempt: {payload}")
 
@@ -382,4 +385,197 @@ class APIClient:
 
         except requests.exceptions.RequestException as e:
             logger.error(f"Delete event error: {e}")
+            return {"success": False, "error": "Ошибка соединения с сервером"}
+
+    @staticmethod
+    async def create_company(token: str, name: str) -> dict:
+        try:
+            headers = {
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            }
+
+            payload = {"name": name}
+            logger.info(f"Creating company with payload: {payload}")
+
+            response = requests.post(
+                f"{API_BASE_URL}/api/Companies",
+                json=payload,
+                headers=headers,
+                timeout=REQUEST_TIMEOUT
+            )
+
+            logger.info(f"Create company status: {response.status_code}")
+            logger.info(f"Create company response: {response.text}")
+
+            if response.status_code in [200, 201]:
+                data = None
+                try:
+                    data = response.json()
+                except Exception:
+                    pass
+                return {"success": True, "data": data}
+            else:
+                return {"success": False, "error": f"Ошибка создания компании: {response.status_code}", "details": response.text}
+
+        except requests.exceptions.RequestException as e:
+            logger.error(f"Create company error: {e}")
+            return {"success": False, "error": "Ошибка соединения с сервером"}
+
+    @staticmethod
+    async def get_companies(token: str) -> dict:
+        try:
+            headers = {
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            }
+
+            logger.info("Getting companies list...")
+
+            response = requests.get(f"{API_BASE_URL}/api/Companies", headers=headers, timeout=REQUEST_TIMEOUT)
+
+            logger.info(f"Companies list status: {response.status_code}")
+            if response.status_code == 200:
+                companies = response.json()
+                logger.info(f"Retrieved {len(companies)} companies")
+                return {"success": True, "companies": companies}
+            else:
+                return {"success": False, "error": f"Ошибка получения компаний: {response.status_code}", "details": response.text}
+
+        except requests.exceptions.RequestException as e:
+            logger.error(f"Get companies error: {e}")
+            return {"success": False, "error": "Ошибка соединения с сервером"}
+
+    @staticmethod
+    async def get_company_detail(token: str, company_id: str) -> dict:
+        try:
+            headers = {
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            }
+
+            logger.info(f"Getting company detail {company_id}...")
+
+            response = requests.get(f"{API_BASE_URL}/api/Companies/{company_id}", headers=headers, timeout=REQUEST_TIMEOUT)
+
+            logger.info(f"Company detail status: {response.status_code}")
+            if response.status_code == 200:
+                data = response.json()
+                return {"success": True, "company": data}
+            else:
+                return {"success": False, "error": f"Ошибка получения компании: {response.status_code}", "details": response.text}
+
+        except requests.exceptions.RequestException as e:
+            logger.error(f"Get company detail error: {e}")
+            return {"success": False, "error": "Ошибка соединения с сервером"}
+
+    @staticmethod
+    async def get_all_events_with_participants(token: str, page_number: int = 1, page_size: int = 10) -> dict:
+        try:
+            headers = {
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            }
+
+            params = {
+                "pageNumber": page_number,
+                "pageSize": page_size
+            }
+
+            logger.info(f"Getting all events with participants page={page_number} size={page_size}...")
+
+            response = requests.get(
+                f"{API_BASE_URL}/api/Users/events/all-with-participants",
+                headers=headers,
+                params=params,
+                timeout=REQUEST_TIMEOUT
+            )
+
+            logger.info(f"All events status: {response.status_code}")
+            if response.status_code == 200:
+                data = response.json()
+                return {"success": True, "data": data}
+            else:
+                return {"success": False, "error": f"Ошибка получения всех событий: {response.status_code}", "details": response.text}
+
+        except requests.exceptions.RequestException as e:
+            logger.error(f"Get all events error: {e}")
+            return {"success": False, "error": "Ошибка соединения с сервером"}
+
+    @staticmethod
+    async def get_users(token: str) -> dict:
+        try:
+            headers = {
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            }
+
+            response = requests.get(f"{API_BASE_URL}/api/Users", headers=headers, timeout=REQUEST_TIMEOUT)
+            logger.info(f"Users list status: {response.status_code}")
+            if response.status_code == 200:
+                return {"success": True, "users": response.json()}
+            else:
+                return {"success": False, "error": f"Ошибка получения пользователей: {response.status_code}", "details": response.text}
+        except requests.exceptions.RequestException as e:
+            logger.error(f"Get users error: {e}")
+            return {"success": False, "error": "Ошибка соединения с сервером"}
+
+    @staticmethod
+    async def get_pending_users(token: str) -> dict:
+        try:
+            headers = {
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            }
+
+            response = requests.get(f"{API_BASE_URL}/api/Users/pending", headers=headers, timeout=REQUEST_TIMEOUT)
+            logger.info(f"Pending users status: {response.status_code}")
+            if response.status_code == 200:
+                return {"success": True, "users": response.json()}
+            else:
+                return {"success": False, "error": f"Ошибка получения ожидающих подтверждения: {response.status_code}", "details": response.text}
+        except requests.exceptions.RequestException as e:
+            logger.error(f"Get pending users error: {e}")
+            return {"success": False, "error": "Ошибка соединения с сервером"}
+
+    @staticmethod
+    async def approve_user(token: str, user_id: str) -> dict:
+        try:
+            headers = {
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            }
+            response = requests.post(f"{API_BASE_URL}/api/Users/{user_id}/approve", headers=headers, timeout=REQUEST_TIMEOUT)
+            logger.info(f"Approve user status: {response.status_code}")
+            if response.status_code in [200, 204]:
+                return {"success": True}
+            else:
+                return {"success": False, "error": f"Ошибка подтверждения пользователя: {response.status_code}", "details": response.text}
+        except requests.exceptions.RequestException as e:
+            logger.error(f"Approve user error: {e}")
+            return {"success": False, "error": "Ошибка соединения с сервером"}
+
+    @staticmethod
+    async def reject_user(token: str, user_id: str) -> dict:
+        try:
+            headers = {
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            }
+            response = requests.post(f"{API_BASE_URL}/api/Users/{user_id}/reject", headers=headers, timeout=REQUEST_TIMEOUT)
+            logger.info(f"Reject user status: {response.status_code}")
+            if response.status_code in [200, 204]:
+                return {"success": True}
+            else:
+                return {"success": False, "error": f"Ошибка отклонения пользователя: {response.status_code}", "details": response.text}
+        except requests.exceptions.RequestException as e:
+            logger.error(f"Reject user error: {e}")
             return {"success": False, "error": "Ошибка соединения с сервером"}

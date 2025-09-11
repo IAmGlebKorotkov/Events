@@ -45,31 +45,6 @@ namespace EventsAPI.Controllers
             }
         }
 
-        [HttpPost("assign-manager/{companyId}/{managerId}")]
-        public async Task<IActionResult> AssignManagerToCompany(Guid companyId, Guid managerId)
-        {
-            try
-            {
-                var userEmail = JwtService.GetEmailFromClaims(HttpContext);
-                if (string.IsNullOrEmpty(userEmail))
-                {
-                    return Unauthorized(new { message = "Email not found in token" });
-                }
-
-                if (!await _roleService.IsUserDeanery(userEmail))
-                {
-                    return Forbid();
-                }
-                
-                await _companyService.AssignManagerToCompanyAsync(companyId,  managerId);
-                return Ok(new { message = "Менеджер привязан к компании" });
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(new { message = ex.Message });
-            }
-        }
-
         [HttpGet]
         public async Task<IActionResult> GetAllCompanies()
         {
