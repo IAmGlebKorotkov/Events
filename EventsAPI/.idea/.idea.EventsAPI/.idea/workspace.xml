@@ -10,37 +10,7 @@
   <component name="ChangeListManager">
     <list default="true" id="6c232c5d-0d2c-4c7e-a9bb-c0758bc15e26" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.EventsAPI/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.EventsAPI/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/Controllers/CompaniesController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/Controllers/CompaniesController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/DTOs/Auth/RegisterDTO.cs" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/DTOs/Auth/RegisterDTO.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/Migrations/20250909102034_AddInvalidTokensTable.Designer.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/Migrations/20250909102034_AddInvalidTokensTable.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/Services/AuthService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/Services/AuthService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/Services/CompanyService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/Services/CompanyService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/Services/Interfaces/ICompanyService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/Services/Interfaces/ICompanyService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/bin/Debug/net8.0/EventsAPI.dll" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/bin/Debug/net8.0/EventsAPI.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/bin/Debug/net8.0/EventsAPI.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/bin/Debug/net8.0/EventsAPI.pdb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.AssemblyInfo.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.AssemblyInfoInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.GeneratedMSBuildEditorConfig.editorconfig" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.GeneratedMSBuildEditorConfig.editorconfig" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.assets.cache" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.assets.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.csproj.CoreCompileInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.csproj.CoreCompileInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.csproj.FileListAbsolute.txt" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.csproj.FileListAbsolute.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.dll" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.genruntimeconfig.cache" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.genruntimeconfig.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.pdb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.sourcelink.json" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.sourcelink.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/ref/EventsAPI.dll" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/ref/EventsAPI.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/refint/EventsAPI.dll" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/refint/EventsAPI.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/EventsAPI.csproj.nuget.dgspec.json" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/EventsAPI.csproj.nuget.dgspec.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/project.assets.json" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/project.assets.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/project.nuget.cache" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/project.nuget.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/project.packagespec.json" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/project.packagespec.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/rider.project.restore.info" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/rider.project.restore.info" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Events_bot/bot.log" beforeDir="false" afterPath="$PROJECT_DIR$/../Events_bot/bot.log" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Events_bot/handlers/auth.py" beforeDir="false" afterPath="$PROJECT_DIR$/../Events_bot/handlers/auth.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Events_bot/handlers/commands.py" beforeDir="false" afterPath="$PROJECT_DIR$/../Events_bot/handlers/commands.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Events_bot/services/api_client.py" beforeDir="false" afterPath="$PROJECT_DIR$/../Events_bot/services/api_client.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Events_bot/services/message_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/../Events_bot/services/message_service.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -72,7 +42,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "bot-Telegram",
+    "git-widget-placeholder": "Front",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -153,7 +123,7 @@
       <workItem from="1757002086852" duration="1014000" />
       <workItem from="1757264017062" duration="23412000" />
       <workItem from="1757446696536" duration="2718000" />
-      <workItem from="1757573898890" duration="3729000" />
+      <workItem from="1757573898890" duration="7631000" />
     </task>
     <servers />
   </component>

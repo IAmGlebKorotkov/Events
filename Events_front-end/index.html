@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - Auth</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-wrapper" id="authView">
+        <div class="brand">
+            <div class="logo">E2</div>
+            <div class="title">Events</div>
+        </div>
+
+        <div class="card">
+            <div class="tabs">
+                <button class="tab active" data-tab="register">Регистрация</button>
+                <button class="tab" data-tab="login">Вход</button>
+            </div>
+
+            <div class="messages" id="messages" aria-live="polite"></div>
+
+            <form id="registerForm" class="form active" autocomplete="on">
+                <input type="hidden" name="role" value="Student">
+                <div class="field">
+                    <label for="regName">Имя</label>
+                    <input id="regName" name="name" type="text" placeholder="Иван Иванов" required>
+                </div>
+                <div class="field">
+                    <label for="regEmail">Email</label>
+                    <input id="regEmail" name="email" type="email" placeholder="name@example.com" required>
+                </div>
+                <div class="field password-field">
+                    <label for="regPassword">Пароль</label>
+                    <div class="password-input">
+                        <input id="regPassword" name="password" type="password" placeholder="••••••••" required minlength="6">
+                        <button type="button" class="toggle" data-target="regPassword" aria-label="Показать пароль">Показать</button>
+                    </div>
+                </div>
+                <button type="submit" class="primary">Зарегистрироваться</button>
+            </form>
+
+            <form id="loginForm" class="form" autocomplete="on">
+                <div class="field">
+                    <label for="loginEmail">Email</label>
+                    <input id="loginEmail" name="email" type="email" placeholder="name@example.com" required>
+                </div>
+                <div class="field password-field">
+                    <label for="loginPassword">Пароль</label>
+                    <div class="password-input">
+                        <input id="loginPassword" name="password" type="password" placeholder="••••••••" required>
+                        <button type="button" class="toggle" data-target="loginPassword" aria-label="Показать пароль">Показать</button>
+                    </div>
+                </div>
+                <button type="submit" class="primary">Войти</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="appView" class="app hidden">
+        <header class="app-header">
+            <div class="brand">
+                <div class="logo">E2</div>
+                <div class="title">Events</div>
+            </div>
+            <nav id="roleNav" class="nav"></nav>
+        </header>
+        <main class="app-main">
+            <div id="statusBanner" class="status hidden"></div>
+            <div id="content" class="content">
+                <div id="welcome" class="welcome"></div>
+            </div>
+        </main>
+        <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div id="modalTitle" class="modal-title">Подтверждение</div>
+                </div>
+                <div class="modal-body" id="modalBody">Вы уверены, что хотите выйти?</div>
+                <div class="modal-actions">
+                    <button id="modalCancel" class="btn">Отмена</button>
+                    <button id="modalConfirm" class="btn danger">Выйти</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js" defer></script>
+    <noscript>Для работы страницы требуется включенный JavaScript.</noscript>
+</body>
+
+</html>
+
+
