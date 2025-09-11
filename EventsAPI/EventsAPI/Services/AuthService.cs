@@ -38,6 +38,25 @@ namespace EventsAPI.Services
                 RequiresApproval = !user.IsApproved && user.Role != "Deanery"
             };
         }
+        
+        public async Task<bool> LogoutAsync(string token)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(token))
+                {
+                    return false;
+                }
+        
+                await _jwtService.AddToBlacklistAsync(token);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Logout error: {ex.Message}");
+                return false;
+            }
+        }
 
         public async Task<LoginResponseDto> RegisterAsync(RegisterDto registerDto)
         {
@@ -164,12 +183,6 @@ namespace EventsAPI.Services
                 User = userDto,
                 RequiresApproval = !user.IsApproved && user.Role != "Deanery"
             };
-        }
-
-        public async Task<User> GetUserByEmailAsync(string email)
-        {
-            return await _context.Users
-                .FirstOrDefaultAsync(u => u.Email == email);
         }
 
         private string HashPassword(string password)

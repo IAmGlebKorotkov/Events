@@ -6,7 +6,7 @@ namespace EventsAPI.Services.Interfaces
     {
         Task<EventDto> CreateEventAsync(CreateEventDto createEventDto, string managerEmail);
         Task<List<EventDetailDto>> GetCompanyEventsAsync(string managerEmail);
-        Task<EventDto> GetEventAsync(Guid eventId, string userEmail);
+        Task<EventDetailDto> GetEventAsync(Guid eventId, string userEmail);
         Task UpdateEventAsync(Guid eventId, UpdateEventDto updateEventDto, string managerEmail);
         Task DeleteEventAsync(Guid eventId, string managerEmail);
         Task<PaginatedEventsResponse> GetAllEventsWithParticipantsForDeaneryAsync(int pageNumber, int pageSize);

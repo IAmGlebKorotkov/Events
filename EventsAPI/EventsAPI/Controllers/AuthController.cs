@@ -93,5 +93,42 @@ namespace EventsAPI.Controllers
                 return BadRequest(new { message = ex.Message });
             }
         }
+        
+        [HttpPost("logout")]
+        [Authorize]
+        public async Task<IActionResult> Logout()
+        {
+            try
+            {
+                var userEmail = JwtService.GetEmailFromClaims(HttpContext);
+                if (string.IsNullOrEmpty(userEmail))
+                {
+                    return Unauthorized(new { message = "Email not found in token" });
+                }
+
+                // Автоматически получаем токен из заголовка Authorization
+                var token = HttpContext.Request.Headers["Authorization"].FirstOrDefault()?.Split(" ").Last();
+        
+                if (string.IsNullOrEmpty(token))
+                {
+                    return BadRequest(new { message = "Authorization header is missing" });
+                }
+
+                var result = await _authService.LogoutAsync(token);
+        
+                if (result)
+                {
+                    return Ok(new { message = "Successfully logged out" });
+                }
+                else
+                {
+                    return BadRequest(new { message = "Logout failed" });
+                }
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
+        }
     }
 }

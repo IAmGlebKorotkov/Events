@@ -124,7 +124,7 @@ namespace EventsAPI.Services
             return events;
         }
 
-        public async Task<EventDto> GetEventAsync(Guid eventId, string userEmail)
+        public async Task<EventDetailDto> GetEventAsync(Guid eventId, string userEmail)
         {
             if (!await _roleService.IsUserApproved(userEmail))
             {
@@ -135,6 +135,7 @@ namespace EventsAPI.Services
                 .Include(e => e.Company)
                 .Include(e => e.Manager)
                 .Include(e => e.Registrations)
+                .ThenInclude(r => r.Student)
                 .FirstOrDefaultAsync(e => e.Id == eventId);
 
             if (eventEntity == null)
@@ -153,7 +154,7 @@ namespace EventsAPI.Services
                 throw new UnauthorizedAccessException("Нет доступа к этому событию");
             }
 
-            return new EventDto
+            return new EventDetailDto
             {
                 Id = eventEntity.Id,
                 Name = eventEntity.Name,
@@ -165,7 +166,17 @@ namespace EventsAPI.Services
                 CompanyName = eventEntity.Company.Name,
                 ManagerId = eventEntity.ManagerId,
                 ManagerName = eventEntity.Manager.Name,
-                RegistrationsCount = eventEntity.Registrations.Count
+                ManagerEmail = eventEntity.Manager.Email,
+                RegistrationsCount = eventEntity.Registrations.Count,
+                AvailableSlots = 0, // Можно добавить логику для расчета доступных мест
+                Participants = eventEntity.Registrations.Select(r => new EventParticipantDto
+                {
+                    StudentId = r.Student.Id,
+                    StudentName = r.Student.Name,
+                    StudentEmail = r.Student.Email,
+                    RegistrationDate = r.RegistrationDate,
+                    IsApproved = r.Student.IsApproved
+                }).ToList()
             };
         }
 

@@ -217,3 +217,169 @@ class APIClient:
         except requests.exceptions.RequestException as e:
             logger.error(f"Cancel registration error: {e}")
             return {"success": False, "error": "Ошибка соединения с сервером"}
+
+    @staticmethod
+    async def create_manager_event(token: str, event_data: dict) -> dict:
+        try:
+            headers = {
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            }
+
+            payload = {
+                "name": event_data.get("name"),
+                "description": event_data.get("description"),
+                "dateTime": event_data.get("dateTime"),
+                "location": event_data.get("location"),
+                "registrationDeadline": event_data.get("registrationDeadline")
+            }
+
+            logger.info(f"Creating event payload: {payload}")
+
+            response = requests.post(
+                f"{API_BASE_URL}/api/Managers/events",
+                json=payload,
+                headers=headers,
+                timeout=REQUEST_TIMEOUT
+            )
+
+            logger.info(f"Create event response status: {response.status_code}")
+            logger.info(f"Create event response: {response.text}")
+
+            if response.status_code in [200, 201]:
+                try:
+                    data = response.json()
+                except Exception:
+                    data = None
+                return {"success": True, "data": data}
+            else:
+                return {"success": False, "error": f"Ошибка создания мероприятия: {response.status_code}", "details": response.text}
+
+        except requests.exceptions.RequestException as e:
+            logger.error(f"Create event error: {e}")
+            return {"success": False, "error": "Ошибка соединения с сервером"}
+
+    @staticmethod
+    async def get_manager_events(token: str) -> dict:
+        try:
+            headers = {
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            }
+
+            logger.info(f"Getting manager events with token: {token[:20]}...")
+
+            response = requests.get(f"{API_BASE_URL}/api/Managers/events", headers=headers, timeout=REQUEST_TIMEOUT)
+
+            logger.info(f"Manager events response status: {response.status_code}")
+            if response.status_code != 200:
+                logger.warning(f"Manager events response: {response.text}")
+
+            if response.status_code == 200:
+                events = response.json()
+                logger.info(f"Retrieved {len(events)} manager events")
+                return {"success": True, "events": events}
+            else:
+                return {"success": False, "error": f"Ошибка получения мероприятий: {response.status_code}", "details": response.text}
+
+        except requests.exceptions.RequestException as e:
+            logger.error(f"Manager events error: {e}")
+            return {"success": False, "error": "Ошибка соединения с сервером"}
+
+    @staticmethod
+    async def get_manager_event_detail(token: str, event_id: str) -> dict:
+        try:
+            headers = {
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            }
+
+            logger.info(f"Getting manager event detail {event_id} with token: {token[:20]}...")
+
+            response = requests.get(f"{API_BASE_URL}/api/Managers/events/{event_id}", headers=headers, timeout=REQUEST_TIMEOUT)
+
+            logger.info(f"Manager event detail response status: {response.status_code}")
+            if response.status_code != 200:
+                logger.warning(f"Manager event detail response: {response.text}")
+
+            if response.status_code == 200:
+                event = response.json()
+                logger.info(f"Retrieved event detail for {event_id}")
+                return {"success": True, "event": event}
+            else:
+                return {"success": False, "error": f"Ошибка получения деталей мероприятия: {response.status_code}", "details": response.text}
+
+        except requests.exceptions.RequestException as e:
+            logger.error(f"Manager event detail error: {e}")
+            return {"success": False, "error": "Ошибка соединения с сервером"}
+
+    @staticmethod
+    async def update_manager_event(token: str, event_id: str, event_data: dict) -> dict:
+        try:
+            headers = {
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            }
+
+            payload = {
+                "name": event_data.get("name"),
+                "description": event_data.get("description"),
+                "dateTime": event_data.get("dateTime"),
+                "location": event_data.get("location"),
+                "registrationDeadline": event_data.get("registrationDeadline")
+            }
+
+            logger.info(f"Updating event {event_id} with payload: {payload}")
+
+            response = requests.put(
+                f"{API_BASE_URL}/api/Managers/events/{event_id}",
+                json=payload,
+                headers=headers,
+                timeout=REQUEST_TIMEOUT
+            )
+
+            logger.info(f"Update event response status: {response.status_code}")
+            logger.info(f"Update event response: {response.text}")
+
+            if response.status_code in [200, 204]:
+                try:
+                    data = response.json()
+                except Exception:
+                    data = None
+                return {"success": True, "data": data}
+            else:
+                return {"success": False, "error": f"Ошибка обновления мероприятия: {response.status_code}", "details": response.text}
+
+        except requests.exceptions.RequestException as e:
+            logger.error(f"Update event error: {e}")
+            return {"success": False, "error": "Ошибка соединения с сервером"}
+
+    @staticmethod
+    async def delete_manager_event(token: str, event_id: str) -> dict:
+        try:
+            headers = {
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            }
+
+            logger.info(f"Deleting event {event_id} with token: {token[:20]}...")
+
+            response = requests.delete(f"{API_BASE_URL}/api/Managers/events/{event_id}", headers=headers, timeout=REQUEST_TIMEOUT)
+
+            logger.info(f"Delete event response status: {response.status_code}")
+            logger.info(f"Delete event response: {response.text}")
+
+            if response.status_code in [200, 204]:
+                logger.info(f"Successfully deleted event {event_id}")
+                return {"success": True}
+            else:
+                return {"success": False, "error": f"Ошибка удаления мероприятия: {response.status_code}", "details": response.text}
+
+        except requests.exceptions.RequestException as e:
+            logger.error(f"Delete event error: {e}")
+            return {"success": False, "error": "Ошибка соединения с сервером"}

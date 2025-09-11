@@ -1,5 +1,5 @@
 import logging
-from telegram import Update
+from telegram import Update, InlineKeyboardMarkup, InlineKeyboardButton
 from telegram.ext import ContextTypes, ConversationHandler
 from telegram.error import BadRequest
 from services.api_client import APIClient
@@ -88,6 +88,248 @@ class CommandHandlers:
                 logger.info(f"Help button pressed: '{text}'")
                 await CommandHandlers.show_help(update, context)
                 return None
+
+            if text == 'Мои мероприятия':
+                logger.info(f"Manager events button pressed: '{text}'")
+                await CommandHandlers.show_manager_events(update, context)
+                return None
+
+            # Manager flow: edit event step-by-step
+            if context.user_data.get('edit_event'):
+                flow = context.user_data['edit_event']
+                step = flow.get('step')
+                event_id = flow.get('event_id')
+
+                # Collect fields in order
+                if step == 'name':
+                    flow['name'] = text
+                    flow['step'] = 'description'
+                    await MessageService.send_with_retry(
+                        update,
+                        'Введите описание мероприятия:'
+                    )
+                    return None
+
+                if step == 'description':
+                    flow['description'] = text
+                    flow['step'] = 'dateTime'
+                    await MessageService.send_with_retry(
+                        update,
+                        'Введите дату и время проведения в формате YYYY-MM-DD HH:MM (по местному времени):'
+                    )
+                    return None
+
+                if step == 'dateTime':
+                    # Expect format 'YYYY-MM-DD HH:MM', convert to ISO with seconds and Z
+                    raw = text.strip()
+                    try:
+                        from datetime import datetime
+                        dt = datetime.strptime(raw, '%Y-%m-%d %H:%M')
+                        iso = dt.isoformat(timespec='seconds') + 'Z'
+                    except Exception:
+                        await MessageService.send_with_retry(
+                            update,
+                            '⚠️ Неверный формат. Пример: 2025-09-10 18:30\nПопробуйте еще раз:'
+                        )
+                        return None
+                    flow['dateTime'] = iso
+                    flow['step'] = 'location'
+                    await MessageService.send_with_retry(
+                        update,
+                        'Укажите место проведения:'
+                    )
+                    return None
+
+                if step == 'location':
+                    flow['location'] = text
+                    flow['step'] = 'registrationDeadline'
+                    await MessageService.send_with_retry(
+                        update,
+                        'Введите дедлайн регистрации в формате YYYY-MM-DD HH:MM:'
+                    )
+                    return None
+
+                if step == 'registrationDeadline':
+                    raw = text.strip()
+                    try:
+                        from datetime import datetime
+                        dt = datetime.strptime(raw, '%Y-%m-%d %H:%M')
+                        iso_deadline = dt.isoformat(timespec='seconds') + 'Z'
+                    except Exception:
+                        await MessageService.send_with_retry(
+                            update,
+                            '⚠️ Неверный формат. Пример: 2025-09-08 23:59\nПопробуйте еще раз:'
+                        )
+                        return None
+
+                    flow['registrationDeadline'] = iso_deadline
+
+                    # Ready to submit
+                    if 'auth_token' not in context.user_data:
+                        await MessageService.send_with_retry(
+                            update,
+                            '❌ Вы не авторизованы. Используйте /start для входа.',
+                            reply_markup=MessageService.get_start_keyboard()
+                        )
+                        context.user_data.pop('edit_event', None)
+                        return None
+
+                    token = context.user_data['auth_token']
+                    payload = {
+                        'name': flow.get('name'),
+                        'description': flow.get('description'),
+                        'dateTime': flow.get('dateTime'),
+                        'location': flow.get('location'),
+                        'registrationDeadline': flow.get('registrationDeadline')
+                    }
+
+                    await MessageService.send_with_retry(update, '🔄 Обновляем мероприятие...')
+
+                    result = await APIClient.update_manager_event(token, event_id, payload)
+                    if result['success']:
+                        await MessageService.send_with_retry(
+                            update,
+                            '✅ Мероприятие успешно обновлено!',
+                            reply_markup=MessageService.get_main_keyboard('manager')
+                        )
+                    else:
+                        error_msg = result.get('error', 'Неизвестная ошибка')
+                        details = result.get('details', '')
+                        text_err = f'❌ {error_msg}'
+                        if details:
+                            text_err += f'\nДетали: {details}'
+                        await MessageService.send_with_retry(
+                            update,
+                            text_err,
+                            reply_markup=MessageService.get_main_keyboard('manager')
+                        )
+
+                    context.user_data.pop('edit_event', None)
+                    return None
+
+            # Manager flow: create event step-by-step
+            if text == 'Создать мероприятие':
+                logger.info("Manager: start create event flow")
+                context.user_data['create_event'] = {
+                    'step': 'name'
+                }
+                await MessageService.send_with_retry(
+                    update,
+                    '🆕 Создание мероприятия\n\nВведите название мероприятия:',
+                    reply_markup=MessageService.get_cancel_keyboard()
+                )
+                return None
+
+            if context.user_data.get('create_event'):
+                flow = context.user_data['create_event']
+                step = flow.get('step')
+
+                # Collect fields in order
+                if step == 'name':
+                    flow['name'] = text
+                    flow['step'] = 'description'
+                    await MessageService.send_with_retry(
+                        update,
+                        'Введите описание мероприятия:'
+                    )
+                    return None
+
+                if step == 'description':
+                    flow['description'] = text
+                    flow['step'] = 'dateTime'
+                    await MessageService.send_with_retry(
+                        update,
+                        'Введите дату и время проведения в формате YYYY-MM-DD HH:MM (по местному времени):'
+                    )
+                    return None
+
+                if step == 'dateTime':
+                    # Expect format 'YYYY-MM-DD HH:MM', convert to ISO with seconds and Z
+                    raw = text.strip()
+                    try:
+                        from datetime import datetime
+                        dt = datetime.strptime(raw, '%Y-%m-%d %H:%M')
+                        iso = dt.isoformat(timespec='seconds') + 'Z'
+                    except Exception:
+                        await MessageService.send_with_retry(
+                            update,
+                            '⚠️ Неверный формат. Пример: 2025-09-10 18:30\nПопробуйте еще раз:'
+                        )
+                        return None
+                    flow['dateTime'] = iso
+                    flow['step'] = 'location'
+                    await MessageService.send_with_retry(
+                        update,
+                        'Укажите место проведения:'
+                    )
+                    return None
+
+                if step == 'location':
+                    flow['location'] = text
+                    flow['step'] = 'registrationDeadline'
+                    await MessageService.send_with_retry(
+                        update,
+                        'Введите дедлайн регистрации в формате YYYY-MM-DD HH:MM:'
+                    )
+                    return None
+
+                if step == 'registrationDeadline':
+                    raw = text.strip()
+                    try:
+                        from datetime import datetime
+                        dt = datetime.strptime(raw, '%Y-%m-%d %H:%M')
+                        iso_deadline = dt.isoformat(timespec='seconds') + 'Z'
+                    except Exception:
+                        await MessageService.send_with_retry(
+                            update,
+                            '⚠️ Неверный формат. Пример: 2025-09-08 23:59\nПопробуйте еще раз:'
+                        )
+                        return None
+
+                    flow['registrationDeadline'] = iso_deadline
+
+                    # Ready to submit
+                    if 'auth_token' not in context.user_data:
+                        await MessageService.send_with_retry(
+                            update,
+                            '❌ Вы не авторизованы. Используйте /start для входа.',
+                            reply_markup=MessageService.get_start_keyboard()
+                        )
+                        context.user_data.pop('create_event', None)
+                        return None
+
+                    token = context.user_data['auth_token']
+                    payload = {
+                        'name': flow.get('name'),
+                        'description': flow.get('description'),
+                        'dateTime': flow.get('dateTime'),
+                        'location': flow.get('location'),
+                        'registrationDeadline': flow.get('registrationDeadline')
+                    }
+
+                    await MessageService.send_with_retry(update, '🔄 Создаем мероприятие...')
+
+                    result = await APIClient.create_manager_event(token, payload)
+                    if result['success']:
+                        await MessageService.send_with_retry(
+                            update,
+                            '✅ Мероприятие успешно создано!',
+                            reply_markup=MessageService.get_main_keyboard('manager')
+                        )
+                    else:
+                        error_msg = result.get('error', 'Неизвестная ошибка')
+                        details = result.get('details', '')
+                        text_err = f'❌ {error_msg}'
+                        if details:
+                            text_err += f'\nДетали: {details}'
+                        await MessageService.send_with_retry(
+                            update,
+                            text_err,
+                            reply_markup=MessageService.get_main_keyboard('manager')
+                        )
+
+                    context.user_data.pop('create_event', None)
+                    return None
 
             if context.user_data.get('waiting_logout_confirmation'):
                 if text in ['Да, выйти', 'Нет, остаться', '✅ Да, выйти', '❌ Нет, остаться']:
@@ -347,6 +589,25 @@ class CommandHandlers:
                 event_id = callback_data.replace('cancel_', '')
                 await CommandHandlers.cancel_registration_callback(query, context, event_id)
             
+            elif callback_data.startswith('manager_event_'):
+                event_id = callback_data.replace('manager_event_', '')
+                await CommandHandlers.show_manager_event_detail_callback(query, context, event_id)
+            
+            elif callback_data.startswith('edit_event_'):
+                event_id = callback_data.replace('edit_event_', '')
+                await CommandHandlers.start_edit_event_callback(query, context, event_id)
+            
+            elif callback_data.startswith('delete_event_'):
+                event_id = callback_data.replace('delete_event_', '')
+                await CommandHandlers.confirm_delete_event_callback(query, context, event_id)
+            
+            elif callback_data == 'back_to_events':
+                await CommandHandlers.back_to_events_callback(query, context)
+            
+            elif callback_data.startswith('confirm_delete_'):
+                event_id = callback_data.replace('confirm_delete_', '')
+                await CommandHandlers.execute_delete_event_callback(query, context, event_id)
+            
         except BadRequest as e:
             logger.error(f"BadRequest in callback handler: {e}")
         except Exception as e:
@@ -430,5 +691,235 @@ class CommandHandlers:
             logger.error(f"Error in cancel_registration_callback: {e}")
             await query.edit_message_text(
                 '⚠️ Ошибка при отмене регистрации на мероприятие.',
+                reply_markup=None
+            )
+
+    @staticmethod
+    async def show_manager_events(update: Update, context: ContextTypes.DEFAULT_TYPE):
+        try:
+            if 'auth_token' not in context.user_data:
+                await MessageService.send_with_retry(
+                    update,
+                    '❌ Вы не авторизованы. Используйте /start для входа.',
+                    reply_markup=MessageService.get_start_keyboard()
+                )
+                return
+
+            token = context.user_data['auth_token']
+            
+            await MessageService.send_with_retry(update, "🔄 Загружаем ваши мероприятия...")
+            
+            events_result = await APIClient.get_manager_events(token)
+            
+            if events_result['success']:
+                events = events_result['events']
+                formatted_message, keyboard = MessageService.format_manager_events_list(events)
+                
+                await MessageService.send_with_retry(
+                    update,
+                    formatted_message,
+                    parse_mode='Markdown',
+                    reply_markup=keyboard
+                )
+            else:
+                error_msg = events_result.get('error', 'Неизвестная ошибка')
+                details = events_result.get('details', '')
+                error_text = f'❌ {error_msg}'
+                if details:
+                    error_text += f'\nДетали: {details}'
+                
+                await MessageService.send_with_retry(
+                    update,
+                    error_text,
+                    reply_markup=MessageService.get_main_keyboard('manager')
+                )
+                
+        except Exception as e:
+            logger.error(f"Error in show_manager_events: {e}")
+            await MessageService.send_with_retry(
+                update,
+                '⚠️ Ошибка при получении мероприятий. Попробуйте еще раз.',
+                reply_markup=MessageService.get_main_keyboard('manager')
+            )
+
+    @staticmethod
+    async def show_manager_event_detail_callback(query, context: ContextTypes.DEFAULT_TYPE, event_id: str):
+        try:
+            token = context.user_data['auth_token']
+            
+            await query.edit_message_text(
+                '🔄 Загружаем детали мероприятия...',
+                reply_markup=None
+            )
+            
+            event_result = await APIClient.get_manager_event_detail(token, event_id)
+            
+            if event_result['success']:
+                event = event_result['event']
+                formatted_message = MessageService.format_manager_event_detail(event)
+                event_id = event.get('id', '')
+                keyboard = MessageService.get_event_management_keyboard(event_id)
+                
+                await query.edit_message_text(
+                    formatted_message,
+                    parse_mode='Markdown',
+                    reply_markup=keyboard
+                )
+            else:
+                error_msg = event_result.get('error', 'Неизвестная ошибка')
+                details = event_result.get('details', '')
+                error_text = f'❌ {error_msg}'
+                if details:
+                    error_text += f'\nДетали: {details}'
+                
+                await query.edit_message_text(
+                    error_text,
+                    reply_markup=None
+                )
+                
+        except Exception as e:
+            logger.error(f"Error in show_manager_event_detail_callback: {e}")
+            await query.edit_message_text(
+                '⚠️ Ошибка при получении деталей мероприятия.',
+                reply_markup=None
+            )
+
+    @staticmethod
+    async def start_edit_event_callback(query, context: ContextTypes.DEFAULT_TYPE, event_id: str):
+        try:
+            # Get current event data to pre-fill the form
+            token = context.user_data['auth_token']
+            event_result = await APIClient.get_manager_event_detail(token, event_id)
+            
+            if event_result['success']:
+                event = event_result['event']
+                context.user_data['edit_event'] = {
+                    'event_id': event_id,
+                    'step': 'name',
+                    'name': event.get('name', ''),
+                    'description': event.get('description', ''),
+                    'dateTime': event.get('dateTime', ''),
+                    'location': event.get('location', ''),
+                    'registrationDeadline': event.get('registrationDeadline', '')
+                }
+                
+                await query.edit_message_text(
+                    f'✏️ **Редактирование мероприятия**\n\n'
+                    f'Текущее название: {event.get("name", "Не указано")}\n\n'
+                    f'Введите новое название мероприятия:',
+                    parse_mode='Markdown',
+                    reply_markup=None
+                )
+            else:
+                await query.edit_message_text(
+                    '❌ Ошибка при получении данных мероприятия.',
+                    reply_markup=None
+                )
+                
+        except Exception as e:
+            logger.error(f"Error in start_edit_event_callback: {e}")
+            await query.edit_message_text(
+                '⚠️ Ошибка при начале редактирования.',
+                reply_markup=None
+            )
+
+    @staticmethod
+    async def confirm_delete_event_callback(query, context: ContextTypes.DEFAULT_TYPE, event_id: str):
+        try:
+            # Get event name for confirmation
+            token = context.user_data['auth_token']
+            event_result = await APIClient.get_manager_event_detail(token, event_id)
+            
+            if event_result['success']:
+                event = event_result['event']
+                event_name = event.get('name', 'это мероприятие')
+                
+                keyboard = InlineKeyboardMarkup([
+                    [InlineKeyboardButton("✅ Да, удалить", callback_data=f"confirm_delete_{event_id}")],
+                    [InlineKeyboardButton("❌ Отмена", callback_data=f"manager_event_{event_id}")]
+                ])
+                
+                await query.edit_message_text(
+                    f'🗑️ **Подтверждение удаления**\n\n'
+                    f'Вы уверены, что хотите удалить мероприятие "{event_name}"?\n\n'
+                    f'⚠️ Это действие нельзя отменить!',
+                    parse_mode='Markdown',
+                    reply_markup=keyboard
+                )
+            else:
+                await query.edit_message_text(
+                    '❌ Ошибка при получении данных мероприятия.',
+                    reply_markup=None
+                )
+                
+        except Exception as e:
+            logger.error(f"Error in confirm_delete_event_callback: {e}")
+            await query.edit_message_text(
+                '⚠️ Ошибка при подтверждении удаления.',
+                reply_markup=None
+            )
+
+    @staticmethod
+    async def back_to_events_callback(query, context: ContextTypes.DEFAULT_TYPE):
+        try:
+            token = context.user_data['auth_token']
+            events_result = await APIClient.get_manager_events(token)
+            
+            if events_result['success']:
+                events = events_result['events']
+                formatted_message, keyboard = MessageService.format_manager_events_list(events)
+                
+                await query.edit_message_text(
+                    formatted_message,
+                    parse_mode='Markdown',
+                    reply_markup=keyboard
+                )
+            else:
+                error_msg = events_result.get('error', 'Неизвестная ошибка')
+                await query.edit_message_text(
+                    f'❌ {error_msg}',
+                    reply_markup=None
+                )
+                
+        except Exception as e:
+            logger.error(f"Error in back_to_events_callback: {e}")
+            await query.edit_message_text(
+                '⚠️ Ошибка при возврате к списку мероприятий.',
+                reply_markup=None
+            )
+
+    @staticmethod
+    async def execute_delete_event_callback(query, context: ContextTypes.DEFAULT_TYPE, event_id: str):
+        try:
+            token = context.user_data['auth_token']
+            
+            await query.edit_message_text(
+                '🔄 Удаляем мероприятие...',
+                reply_markup=None
+            )
+            
+            delete_result = await APIClient.delete_manager_event(token, event_id)
+            
+            if delete_result['success']:
+                await query.edit_message_text(
+                    '✅ Мероприятие успешно удалено!',
+                    reply_markup=None
+                )
+            else:
+                error_msg = delete_result.get('error', 'Неизвестная ошибка')
+                details = delete_result.get('details', '')
+                error_text = f'❌ {error_msg}'
+                if details:
+                    error_text += f'\nДетали: {details}'
+                
+                await query.edit_message_text(
+                    error_text,
+                    reply_markup=None
+                )
+                
+        except Exception as e:
+            logger.error(f"Error in execute_delete_event_callback: {e}")
+            await query.edit_message_text(
+                '⚠️ Ошибка при удалении мероприятия.',
                 reply_markup=None
             )

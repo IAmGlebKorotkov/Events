@@ -106,6 +106,32 @@ namespace EventsAPI.Migrations
                     b.ToTable("EventRegistrations");
                 });
 
+            modelBuilder.Entity("EventsAPI.Models.InvalidToken", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("ExpirationDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Token")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("varchar(2000)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExpirationDate");
+
+                    b.HasIndex("Token");
+
+                    b.ToTable("InvalidTokens");
+                });
+
             modelBuilder.Entity("EventsAPI.Models.User", b =>
                 {
                     b.Property<Guid>("Id")

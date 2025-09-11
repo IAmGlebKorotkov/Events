@@ -8,7 +8,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6c232c5d-0d2c-4c7e-a9bb-c0758bc15e26" name="Changes" comment="" />
+    <list default="true" id="6c232c5d-0d2c-4c7e-a9bb-c0758bc15e26" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.EventsAPI/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.EventsAPI/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EventsAPI/bin/Debug/net8.0/EventsAPI.dll" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/bin/Debug/net8.0/EventsAPI.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EventsAPI/bin/Debug/net8.0/EventsAPI.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/bin/Debug/net8.0/EventsAPI.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.AssemblyInfo.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.AssemblyInfoInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.dll" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.sourcelink.json" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/EventsAPI.sourcelink.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/ref/EventsAPI.dll" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/ref/EventsAPI.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/refint/EventsAPI.dll" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/Debug/net8.0/refint/EventsAPI.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EventsAPI/obj/rider.project.model.nuget.info" beforeDir="false" afterPath="$PROJECT_DIR$/EventsAPI/obj/rider.project.model.nuget.info" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -17,10 +29,12 @@
   <component name="DpaMonitoringSettings">
     <option name="firstShow" value="false" />
   </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="file://$PROJECT_DIR$/EventsAPI/DTOs/LoginResponseDTO.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/EventsAPI/DTOs/RegisterDTO.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/EventsAPI/Models/EventRegistration.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/EventsAPI/Models/InvalidToken.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 4
@@ -35,6 +49,9 @@
     &quot;.NET Launch Settings Profile.EventsAPI: http.executor&quot;: &quot;Run&quot;,
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;BackEnd&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -113,6 +130,8 @@
       <option name="presentableId" value="Default" />
       <updated>1757002086099</updated>
       <workItem from="1757002086852" duration="1014000" />
+      <workItem from="1757264017062" duration="23412000" />
+      <workItem from="1757446696536" duration="2718000" />
     </task>
     <servers />
   </component>

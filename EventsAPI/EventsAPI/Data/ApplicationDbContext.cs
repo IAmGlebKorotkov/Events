@@ -13,6 +13,9 @@ namespace EventsAPI.Data
         public DbSet<Company> Companies { get; set; }
         public DbSet<Event> Events { get; set; }
         public DbSet<EventRegistration> EventRegistrations { get; set; }
+        
+        public DbSet<InvalidToken> InvalidTokens { get; set; }
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -69,6 +72,17 @@ namespace EventsAPI.Data
             modelBuilder.Entity<EventRegistration>()
                 .Property(er => er.Id)
                 .ValueGeneratedOnAdd();
+            
+            modelBuilder.Entity<InvalidToken>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Token).IsRequired().HasMaxLength(500);
+                entity.Property(e => e.ExpirationDate).IsRequired();
+                entity.Property(e => e.CreatedAt).IsRequired();
+        
+                entity.HasIndex(e => e.Token);
+                entity.HasIndex(e => e.ExpirationDate);
+            });
         }
     }
 }

@@ -118,14 +118,6 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
-builder.Services.AddAuthorization(options =>
-{
-    options.AddPolicy("DeaneryOnly", policy => policy.RequireRole("Deanery"));
-    options.AddPolicy("ManagerOnly", policy => policy.RequireRole("Manager"));
-    options.AddPolicy("StudentOnly", policy => policy.RequireRole("Student"));
-    options.AddPolicy("ApprovedOnly", policy => policy.RequireClaim("IsApproved", "true"));
-});
-
 builder.Services.AddScoped<JwtService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ICompanyService, CompanyService>();
@@ -203,51 +195,44 @@ if (app.Environment.IsDevelopment())
         c.OAuthAppName("Swagger UI");
     });
 }
+
 app.Use(async (context, next) =>
 {
-    Console.WriteLine("=== INCOMING REQUEST ===");
-    Console.WriteLine($"Path: {context.Request.Path}");
-    Console.WriteLine($"Method: {context.Request.Method}");
+    var path = context.Request.Path;
     
-    var authHeader = context.Request.Headers["Authorization"].FirstOrDefault();
-    Console.WriteLine($"Auth Header: {authHeader}");
-    
-    if (!string.IsNullOrEmpty(authHeader) && authHeader.StartsWith("Bearer "))
+    // Пропускаем проверку для публичных эндпоинтов
+    if (path.StartsWithSegments("/api/auth/login") || 
+        path.StartsWithSegments("/api/auth/register") ||
+        path.StartsWithSegments("/swagger") ||
+        path.StartsWithSegments("/favicon.ico"))
     {
-        var token = authHeader.Substring(7);
-        Console.WriteLine($"Token: {token}");
-        
+        await next();
+        return;
+    }
+
+    var token = context.Request.Headers["Authorization"].FirstOrDefault()?.Split(" ").Last();
+    
+    if (!string.IsNullOrEmpty(token))
+    {
         try
         {
-            var handler = new JwtSecurityTokenHandler();
-            if (handler.CanReadToken(token))
+            var jwtService = context.RequestServices.GetRequiredService<JwtService>();
+            var isValid = await jwtService.IsTokenValidAsync(token);
+            
+            if (!isValid)
             {
-                var jwtToken = handler.ReadJwtToken(token);
-                Console.WriteLine("✅ Token can be read");
-                Console.WriteLine($"Issuer: {jwtToken.Issuer}");
-                Console.WriteLine($"Audience: {string.Join(", ", jwtToken.Audiences)}");
-                
-                foreach (var claim in jwtToken.Claims)
-                {
-                    Console.WriteLine($"Claim: {claim.Type} = {claim.Value}");
-                }
-            }
-            else
-            {
-                Console.WriteLine("❌ Cannot read token");
+                context.Response.StatusCode = 401;
+                await context.Response.WriteAsJsonAsync(new { message = "Token is invalid or user logged out" });
+                return;
             }
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"❌ Token parsing error: {ex.Message}");
+            Console.WriteLine($"Token validation error: {ex.Message}");
+            // Продолжаем выполнение в случае ошибки проверки
         }
     }
-    else
-    {
-        Console.WriteLine("❌ No valid Authorization header");
-    }
-    
-    Console.WriteLine("========================");
+
     await next();
 });
 
